@@ -1,5 +1,5 @@
 import React from "react";
-import { useCurrentFrame } from "remotion";
+import { useQuadro } from "../lib/tempo";
 import { lerp, prog, trackN } from "../lib/core";
 import { BG_A, BG_B, BG_C, BG_D, CUT, PANEL } from "../lib/motion";
 import { rgb, tema, VIOLETA } from "../lib/theme";
@@ -55,7 +55,7 @@ const base = (f: number) => {
 
 /** Fundo único do vídeo: cinza, branco, flash violeta e as duas manchas de cor que orbitam o quadro. */
 export const Fundo: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useQuadro();
   const m = manchas(f);
   return (
     <div className="camada" style={{ background: base(f) }}>

@@ -9,7 +9,7 @@ import { useReferencia } from "../lib/tempo";
 type Props = { readonly linha: string; readonly destaque: string };
 
 const RevelacaoInner: React.FC<Props> = ({ linha, destaque }) => {
-  const f = useReferencia(207);
+  const f = useReferencia(206.5);
   const base = 90.4;
   const cabe = Math.min(
     1,

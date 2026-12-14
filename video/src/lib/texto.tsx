@@ -8,7 +8,27 @@ import {
   staticFile,
 } from "remotion";
 
+/** Arquivos de fonte do próprio sistema, com nomes à parte para não se misturar com as do vídeo. */
+export const FONTES_SITE = {
+  inter: "Inter Sistema",
+  poppins: "Poppins Sistema",
+};
+
 const carregar = Promise.all([
+  ...["400", "500", "600", "700"].map((weight) =>
+    loadFont({
+      family: FONTES_SITE.inter,
+      url: staticFile(`fontes/site/inter-${weight}.woff2`),
+      weight,
+    }),
+  ),
+  ...["500", "600", "700", "800"].map((weight) =>
+    loadFont({
+      family: FONTES_SITE.poppins,
+      url: staticFile(`fontes/site/poppins-${weight}.woff2`),
+      weight,
+    }),
+  ),
   loadFont({
     family: "Inter",
     url: staticFile("fontes/InterVariable.woff2"),

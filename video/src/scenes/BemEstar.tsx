@@ -1,8 +1,8 @@
 import React from "react";
-import { Interactive, useCurrentFrame } from "remotion";
+import { Interactive } from "remotion";
 import { arrive, at, clamp, ease, lerp, prog } from "../lib/core";
 import { caber, largura } from "../lib/texto";
-import { BATIDA } from "../lib/tempo";
+import { BATIDA, useQuadro } from "../lib/tempo";
 import { tema, TINTA, VIOLETA } from "../lib/theme";
 import { B, Ic, T } from "../ui/base";
 
@@ -19,7 +19,7 @@ const b = (k: number) => k * BATIDA - 0.6;
 const PERGUNTAS = 8;
 
 const BemEstarInner: React.FC<Props> = (p) => {
-  const f = useCurrentFrame();
+  const f = useQuadro();
   const sobe = prog(f, 43, 60, ease.inOut); // a frase cede o centro ao cartão
   const troca = prog(f, b(10) - 5, b(10) + 8, ease.inOut);
   const sai = prog(f, b(13) - 10, b(13), ease.inCubic);

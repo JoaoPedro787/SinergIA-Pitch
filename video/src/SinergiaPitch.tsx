@@ -24,7 +24,7 @@ export const SinergiaPitch: React.FC = () => (
       <Fundo />
       <Pilulas
         name="1 · Mensagens"
-        durationInFrames={126}
+        durationInFrames={252}
         frase1="Recebeu meu atestado?"
         frase2="Cadê o atestado do João?"
         frase3="Já abonou?"
@@ -34,42 +34,39 @@ export const SinergiaPitch: React.FC = () => (
       />
       <Pergunta
         name="2 · Pergunta"
-        from={117}
-        durationInFrames={90}
+        from={234}
+        durationInFrames={179}
         texto="Dá conta de tudo?"
       />
-      <Bolinha name="Bolinha" from={32} durationInFrames={132} />
+      <Bolinha name="Bolinha" from={63} durationInFrames={264} />
       <Revelacao
         name="3 · Revelação"
-        from={207}
-        durationInFrames={98}
+        from={413}
+        durationInFrames={197}
         linha="Conheça seu novo"
         destaque="RH com IA"
       />
       <CenaPasta
         name="4 · Pasta"
-        from={270}
-        durationInFrames={95}
+        from={539}
+        durationInFrames={191}
         titulo="Atestados soltos"
         subtitulo="Pasta"
         papel="Atestado médico"
       />
       <Portal
         name="5 · Portal"
-        from={365}
-        durationInFrames={38}
+        from={730}
+        durationInFrames={76}
         titulo="Atestados soltos"
         subtitulo="Pasta"
         papel="Atestado médico"
-        botao="Enviar atestado"
-        ou="ou"
-        instrucao="Arraste a foto ou o PDF"
       />
-      <Cursor name="Cursor" from={272} durationInFrames={128} />
+      <Cursor name="Cursor" from={543} durationInFrames={257} />
       <Agentes
         name="6 · Agentes"
-        from={403}
-        durationInFrames={199}
+        from={806}
+        durationInFrames={398}
         titulo="Uma equipe de agentes"
         agente1="Atestados"
         funcao1="Lê e confere"
@@ -84,27 +81,24 @@ export const SinergiaPitch: React.FC = () => (
       />
       <Painel
         name="7 · Painel do RH"
-        from={602}
-        durationInFrames={116}
+        from={1204}
+        durationInFrames={232}
         palavra="Integrado"
         recurso="Painel do RH"
       />
       <Chat
         name="8 · Chat"
-        from={718}
-        durationInFrames={120}
+        from={1436}
+        durationInFrames={240}
         titulo1="Tudo"
         titulo2="pelo"
         titulo3="chat"
-        pedido="Segue meu atestado"
-        resposta="Li aqui: 2 dias. Confere?"
-        confirma="Confirmar"
       />
-      <Estrela name="Estrela" from={665} durationInFrames={81} />
+      <Estrela name="Estrela" from={1329} durationInFrames={163} />
       <BemEstar
         name="9 · Bem-estar"
-        from={838}
-        durationInFrames={198}
+        from={1676}
+        durationInFrames={396}
         frase="Não ando bem ultimamente"
         teste="Teste rápido de estresse"
         detalhe="8 perguntas · voluntário"
@@ -115,8 +109,8 @@ export const SinergiaPitch: React.FC = () => (
       />
       <Alivio
         name="10 · Alívio"
-        from={1036}
-        durationInFrames={104}
+        from={2072}
+        durationInFrames={208}
         negacao="Chega de"
         dor="correria."
         rotulo="Novo aviso"
@@ -127,8 +121,8 @@ export const SinergiaPitch: React.FC = () => (
       />
       <Assinatura
         name="11 · Assinatura"
-        from={1140}
-        durationInFrames={94}
+        from={2280}
+        durationInFrames={188}
         slogan="A IA cuida da rotina. O RH, das pessoas."
       />
       <Audio name="Trilha e efeitos" src={staticFile("trilha.wav")} />

@@ -102,8 +102,6 @@ const AlivioInner: React.FC<Props> = ({
       })}
       {f >= 674 ? (
         <Atividade
-          titulo="Hoje na empresa"
-          legenda="Resumo do dia"
           style={{
             transform: `translate(${ax}px,${ay + rola}px) scale(${aw / 608})`,
             opacity: prog(f, 674, 680),

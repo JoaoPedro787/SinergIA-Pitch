@@ -1,8 +1,8 @@
 import React from "react";
-import { Interactive, useCurrentFrame } from "remotion";
+import { Interactive } from "remotion";
 import { arrive, at, clamp, ease, lerp, prog } from "../lib/core";
 import { Letras, caber, largura } from "../lib/texto";
-import { BATIDA } from "../lib/tempo";
+import { BATIDA, useQuadro } from "../lib/tempo";
 import { AGENTE, TINTA, VIOLETA } from "../lib/theme";
 import { B, Ic, Simbolo, T } from "../ui/base";
 import { NomeIcone } from "../ui/icones";
@@ -43,7 +43,7 @@ const IDA = [121, 134];
 const VOLTA = [137, 144];
 
 const AgentesInner: React.FC<Props> = (p) => {
-  const f = useCurrentFrame();
+  const f = useQuadro();
   const sai = prog(f, b(12) - 7, b(12) + 1, ease.inCubic); // cartões e linhas saem
   const fim = prog(f, 190, 199, ease.inCubic); // a cena encolhe para o corte
   const sobe = prog(f, 42, 60, ease.inOut);

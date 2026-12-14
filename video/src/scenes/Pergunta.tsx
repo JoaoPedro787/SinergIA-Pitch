@@ -40,7 +40,7 @@ export const Pergunta = Interactive.create({
 });
 
 const BolinhaInner: React.FC = () => {
-  const f = useReferencia(32);
+  const f = useReferencia(31.5);
   const [x, y] = BALL(f);
   const [x0, y0] = BALL(f - 0.5);
   const [x1, y1] = BALL(f + 0.5);

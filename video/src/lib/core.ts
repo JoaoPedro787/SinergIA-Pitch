@@ -21,28 +21,54 @@ export const prog = (
   e: (t: number) => number = ease.linear,
 ) => e(clamp((f - a) / (b - a)));
 
-// Trilha de quadros-chave [[quadro, v0, v1, ...], ...], linear entre amostras e fixa fora delas.
-// As amostras vêm da medição da referência, então a curva já traz a suavização.
-const find = (keys: number[][], f: number) => {
-  let lo = 0;
-  let hi = keys.length - 1;
-  while (hi - lo > 1) {
-    const m = (lo + hi) >> 1;
-    if (keys[m][0] <= f) lo = m;
-    else hi = m;
-  }
-  return [keys[lo], keys[hi]] as const;
+// Trilha de quadros-chave [[quadro, v0, v1, ...], ...], fixa fora das amostras. As amostras vêm da medição da referência
+// a 30 fps. Entre elas, uma curva cúbica monótona: passa por todos os pontos sem ultrapassar, e dá os meios-quadros dos 60 fps.
+const inclinacoes = (keys: number[][], c: number) => {
+  const n = keys.length;
+  const h = Array.from(
+    { length: n - 1 },
+    (_, i) => keys[i + 1][0] - keys[i][0],
+  );
+  const d = h.map((x, i) => (keys[i + 1][c] - keys[i][c]) / x);
+  return keys.map((_, i) => {
+    if (i === 0 || i === n - 1) return i ? d[n - 2] : d[0];
+    if (d[i - 1] * d[i] <= 0) return 0;
+    const w1 = 2 * h[i] + h[i - 1];
+    const w2 = h[i] + 2 * h[i - 1];
+    return (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]);
+  });
 };
 
-export const trackN =
-  (keys: number[][]) =>
-  (f: number): number[] => {
+export const trackN = (keys: number[][]) => {
+  const ultimo = keys.length - 1;
+  const canais = keys[0].length - 1;
+  const m = ultimo
+    ? Array.from({ length: canais }, (_, c) => inclinacoes(keys, c + 1))
+    : [];
+  return (f: number): number[] => {
     if (f <= keys[0][0]) return keys[0].slice(1);
-    if (f >= keys[keys.length - 1][0]) return keys[keys.length - 1].slice(1);
-    const [A, B] = find(keys, f);
-    const t = (f - A[0]) / (B[0] - A[0]);
-    return A.slice(1).map((v, k) => lerp(v, B[k + 1], t));
+    if (f >= keys[ultimo][0]) return keys[ultimo].slice(1);
+    let lo = 0;
+    let hi = ultimo;
+    while (hi - lo > 1) {
+      const meio = (lo + hi) >> 1;
+      if (keys[meio][0] <= f) lo = meio;
+      else hi = meio;
+    }
+    const [A, B] = [keys[lo], keys[hi]];
+    const h = B[0] - A[0];
+    const t = (f - A[0]) / h;
+    const t2 = t * t;
+    const t3 = t2 * t;
+    return m.map(
+      (mc, c) =>
+        (2 * t3 - 3 * t2 + 1) * A[c + 1] +
+        (t3 - 2 * t2 + t) * h * mc[lo] +
+        (3 * t2 - 2 * t3) * B[c + 1] +
+        (t3 - t2) * h * mc[hi],
+    );
   };
+};
 
 export const track1 = (keys: number[][]) => {
   const t = trackN(keys);

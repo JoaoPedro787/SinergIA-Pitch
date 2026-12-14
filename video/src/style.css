@@ -1,0 +1,349 @@
+.palco,
+.palco * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.palco {
+  font-family: Inter, sans-serif;
+  color: #000;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "calt", "kern";
+}
+.palco svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.palco i {
+  font-style: normal;
+}
+.abs,
+.camada {
+  position: absolute;
+}
+.camada {
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+}
+/* o: objeto posicionado por transform; c0: linha de texto posicionada por transform */
+.o {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.c0 {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  white-space: nowrap;
+}
+.display {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.clip {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.letra {
+  display: inline-block;
+  white-space: pre;
+}
+.t {
+  position: absolute;
+  white-space: nowrap;
+  line-height: 1;
+}
+.caixa {
+  position: absolute;
+  background: #fff;
+  border-radius: 25px;
+}
+
+.pilula {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: -0.012em;
+}
+.pilula.w {
+  background: #fff;
+  color: var(--pillInk);
+}
+.pilula.a {
+  background: var(--pillA);
+}
+.pilula.b {
+  background: var(--pillB);
+}
+
+/* pasta */
+.pasta {
+  width: 571px;
+  height: 571px;
+}
+.pasta .fundo {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background: var(--folder);
+  overflow: hidden;
+}
+.pasta .papel {
+  position: absolute;
+  left: 36px;
+  top: 62px;
+  width: 376px;
+  height: 372px;
+  background: #fff;
+  border-radius: 18px;
+  transform-origin: 100% 0;
+  box-shadow: 0 0 46px rgba(20, 26, 50, 0.26);
+}
+.pasta .papel .borda {
+  position: absolute;
+  inset: 15px;
+  border: 3px solid var(--cardLine);
+  border-radius: 13px;
+}
+.pasta .papel b {
+  position: absolute;
+  left: 31px;
+  top: 33px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.pasta .papel .arte {
+  position: absolute;
+  left: 70px;
+  top: 88px;
+  width: 226px;
+  height: 226px;
+  color: var(--cardIcon);
+}
+.pasta .frente {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  border-radius: 0 0 22px 22px;
+}
+.pasta .aba {
+  position: absolute;
+  left: 0;
+  width: 571px;
+  height: 395px;
+  top: 0;
+  clip-path: path(
+    "M0 16Q0 0 16 0L100 0Q112 0 116 10L128 32Q132 41 144 41L549 43Q571 43 571 65L571 395L0 395Z"
+  );
+  overflow: hidden;
+}
+.pasta .vidro {
+  position: absolute;
+  left: 0;
+  width: 571px;
+  height: 571px;
+  filter: blur(20px);
+}
+.pasta .matiz {
+  position: absolute;
+  inset: -80px;
+  background: var(--folderFront);
+}
+.pasta .aba::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  box-shadow:
+    inset 0 0 34px 4px rgba(255, 255, 255, 0.62),
+    inset 0 0 5px rgba(255, 255, 255, 0.6);
+}
+.pasta .rotulo {
+  position: absolute;
+  left: 37px;
+  color: #fff;
+  font-size: 36px;
+  line-height: 40px;
+  letter-spacing: -0.012em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.pasta .rotulo span {
+  font-weight: 400;
+  display: block;
+}
+
+/* portal em perspectiva */
+.folga {
+  padding: 12px;
+  will-change: transform;
+}
+.portal {
+  position: relative;
+  width: 1600px;
+  height: 850px;
+  border-radius: 18px;
+  background: #fff;
+}
+.portal .fio {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  padding: 3px;
+  background: linear-gradient(var(--panelTop), var(--panelBottom));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+.portal .onda {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.portal .divisa {
+  position: absolute;
+  left: 283px;
+  top: 70px;
+  bottom: 30px;
+  width: 1.5px;
+  background: linear-gradient(
+    transparent,
+    #ebebee 12%,
+    #ebebee 80%,
+    transparent
+  );
+}
+.portal .botao {
+  position: absolute;
+  left: 50%;
+  top: 94px;
+  height: 72px;
+  padding: 0 33px 0 30px;
+  border-radius: 99px;
+  border: 2px solid #dfe3ea;
+  background: #fff;
+  box-shadow: 0 5px 12px rgba(30, 40, 80, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  color: var(--violeta);
+  font-size: 29px;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* janela do painel */
+.janela {
+  width: 1442px;
+  height: 1010px;
+  border-radius: 34px;
+  overflow: hidden;
+  box-shadow: 0 30px 90px rgba(80, 50, 160, 0.14);
+  color: #0f172a;
+}
+.cartao {
+  position: absolute;
+  background: #fff;
+  border-radius: 22px;
+  border: 1.5px solid #e9edf4;
+}
+.flutua {
+  box-shadow: 0 16px 50px rgba(70, 50, 140, 0.18);
+  background: #fff;
+  overflow: hidden;
+  color: #0f172a;
+}
+
+/* celular */
+.fone {
+  position: relative;
+  width: 470px;
+  height: 980px;
+}
+.casca {
+  border-radius: 66px;
+}
+.fone .corpo {
+  position: absolute;
+  inset: 0;
+  border-radius: 66px;
+  background: #000;
+  box-shadow:
+    inset 0 0 0 2px #2b3440,
+    inset 0 0 0 3.5px #d9d3ea;
+}
+.fone .tela {
+  position: absolute;
+  inset: 15px;
+  border-radius: 52px;
+  overflow: hidden;
+  background: #f8fafc;
+  color: #0f172a;
+}
+.fone .entalhe {
+  position: absolute;
+  left: 156px;
+  top: 9px;
+  width: 163px;
+  height: 46px;
+  background: #000;
+  border-radius: 0 0 21px 21px;
+}
+
+/* notificações */
+.aviso {
+  width: 795px;
+  background: #fff;
+  border-radius: 36px;
+  box-shadow: 0 14px 44px rgba(60, 70, 110, 0.1);
+}
+.aviso .sino {
+  position: absolute;
+  left: 34px;
+  top: 18px;
+  width: 62px;
+  height: 62px;
+  color: var(--violeta);
+}
+.aviso b {
+  position: absolute;
+  left: 130px;
+  top: 30px;
+  font-size: 25.5px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+}
+.aviso .corpo {
+  position: absolute;
+  left: 130px;
+  top: 70px;
+  line-height: 36px;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+}

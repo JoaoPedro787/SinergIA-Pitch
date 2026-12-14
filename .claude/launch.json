@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "remotion-studio", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "video", "run", "dev", "--", "--no-open", "--port=3123"], "port": 3123 }
+  ]
+}

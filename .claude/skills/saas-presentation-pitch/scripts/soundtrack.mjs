@@ -1,0 +1,109 @@
+#!/usr/bin/env node
+// Synthesises the original house soundtrack + sound design, locked to the picture.
+//   node soundtrack.mjs -o track.wav [--config pitch.json] [--no-music] [--no-sfx] [--key 0] [--music licensed.mp3]
+// Structure measured on the reference: 145 BPM, 8-beat loops, every section change lands on a scene cut.
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+
+const argv = process.argv.slice(2), arg = n => { const i = argv.indexOf(n); return i < 0 ? null : argv[i + 1]; }, has = n => argv.includes(n);
+const out = arg('-o') || 'track.wav', cfg = arg('--config') ? (JSON.parse(fs.readFileSync(arg('--config'), 'utf8')).audio || {}) : {};
+const KEY = +(arg('--key') ?? cfg.key ?? 0), doMusic = !has('--no-music') && cfg.music !== false, doSfx = !has('--no-sfx') && cfg.sfx !== false, licensed = arg('--music') ?? (cfg.bed ? path.resolve(path.dirname(arg('--config')), cfg.bed) : null);
+const SR = 44100, DUR = 27.95, N = Math.ceil(DUR * SR), TAU = Math.PI * 2;
+const bus = () => [new Float32Array(N), new Float32Array(N)];
+let seed = 7; const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32) * 2 - 1;
+const hz = m => 440 * 2 ** ((m + KEY - 69) / 12), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const put = (b, i, v, pan = 0) => { if (i >= 0 && i < N) { b[0][i] += v * Math.cos((pan + 1) * Math.PI / 4) * 1.414; b[1][i] += v * Math.sin((pan + 1) * Math.PI / 4) * 1.414; } };
+const env = (t, a, d) => (t < 0 ? 0 : t < a ? t / a : Math.exp(-(t - a) / d));
+class SVF { constructor() { this.l = this.b = 0; } run(x, fc, q, mode) { const f = 2 * Math.sin(Math.PI * Math.min(fc, 9500) / SR); let h; for (let k = 0; k < 2; k++) { h = x - this.l - q * this.b; this.b += f * .5 * h * 1; this.l += f * .5 * this.b; } return mode === 'lp' ? this.l : mode === 'bp' ? this.b : h; } }
+const saw = (p, dt) => { p -= Math.floor(p); let v = 2 * p - 1; if (p < dt) { const t = p / dt; v -= t + t - t * t - 1; } else if (p > 1 - dt) { const t = (p - 1) / dt; v -= t * t + t + t + 1; } return v; };
+
+// ── grid
+const BEAT = 60 / 145, T0 = .18, at = b => T0 + b * BEAT;
+const drums = bus(), bass = bus(), keys = bus(), fx = bus(), amb = bus();
+
+function kick(t, g = 1) { let p = 0; const s = t * SR | 0; for (let i = 0; i < .34 * SR; i++) { const u = i / SR, f = 47 + 150 * Math.exp(-u / .022) + 500 * Math.exp(-u / .004); p += f / SR; put(drums, s + i, g * (Math.tanh(1.7 * Math.sin(TAU * p) * env(u, .001, .13)) * .92 + rnd() * .22 * Math.exp(-u / .003))); } }
+function clap(t, g = 1) { const s = t * SR | 0, a = new SVF(), b = new SVF(), n = new SVF(); let p = 0; for (let i = 0; i < .26 * SR; i++) { const u = i / SR, e = [0, .011, .021].reduce((v, d) => v + (u >= d ? Math.exp(-(u - d) / .006) * .55 : 0), 0) + (u >= .026 ? Math.exp(-(u - .026) / .07) : 0); p += (185 + 90 * Math.exp(-u / .01)) / SR; const r = rnd(); put(drums, s + i, g * (a.run(r, 1750, .6, 'bp') * .75 * e + n.run(r, 5200, .9, 'hp') * .11 * e + b.run(Math.sin(TAU * p), 900, 1, 'lp') * .55 * Math.exp(-u / .045)), .04); } }
+function hat(t, g = 1, d = .028, pan = .25) { const s = t * SR | 0, a = new SVF(); for (let i = 0; i < d * 7 * SR; i++) { const u = i / SR; put(drums, s + i, g * .15 * a.run(rnd(), 9000, .8, 'hp') * Math.exp(-u / d), pan); } }
+function rim(t, g = 1) { const s = t * SR | 0; for (let i = 0; i < .07 * SR; i++) { const u = i / SR; put(drums, s + i, g * .5 * (Math.sin(TAU * 820 * u) + .7 * Math.sin(TAU * 1730 * u)) * Math.exp(-u / .011) + g * rnd() * .18 * Math.exp(-u / .004), -.15); } }
+
+// plucky, slightly overdriven stab: two detuned saws + square body through a closing low-pass
+function stab(t, notes, len, g = 1, bright = 1, thin = 0) {
+  const s = t * SR | 0, L = (len + .12) * SR | 0, flt = [[new SVF(), new SVF()], [new SVF(), new SVF()]], hp = [new SVF(), new SVF()];
+  const V = notes.flatMap((m, k) => [-.07, .06].map((d, j) => ({ f: hz(m + d), p: (k * .37 + j * .51) % 1, c: j })));
+  for (let i = 0; i < L; i++) {
+    const u = i / SR, e = env(u, .004, len * 2.6) * (u > len ? Math.exp(-(u - len) / .022) : 1), fc = (650 + 3600 * bright * Math.exp(-u / .11) + 700 * bright) * (thin ? 1.25 : 1), x = [0, 0];
+    for (const v of V) { v.p += v.f / SR; x[v.c] += saw(v.p, v.f / SR) * .6 + (v.p % 1 < .5 ? .25 : -.25); }
+    const air = rnd() * (1.1 + 2.2 * Math.exp(-u / .03)) * (thin ? .5 : 1); x[0] += air; x[1] += rnd() * .5 + air * .6; // pick noise + breath: keeps the stabs from sounding like a plain synth
+    for (let c = 0; c < 2; c++) { let y = Math.tanh(1.5 * flt[c][1].run(flt[c][0].run(x[c] / Math.sqrt(notes.length) * .7, fc, .75, 'lp'), fc * 1.4, 1, 'lp')); if (thin) y -= hp[c].run(y, 210, 1, 'lp'); if (s + i < N) keys[c][s + i] += y * e * g * .34; }
+  }
+}
+function bassNote(t, m, len, g = 1) { const s = t * SR | 0, a = new SVF(); let p = 0, q = 0; const f = hz(m); for (let i = 0; i < (len + .05) * SR; i++) { const u = i / SR; p += f / SR; q += f / SR; const e = env(u, .005, len * 2.2) * (u > len ? Math.exp(-(u - len) / .015) : 1); put(bass, s + i, g * Math.tanh(1.4 * (Math.sin(TAU * p) * .62 + Math.sin(TAU * 2 * p) * .42 + a.run(saw(q, f / SR), 420 + 900 * Math.exp(-u / .07), .8, 'lp') * .75)) * e * .55); } }
+
+// ── harmony: an original I – IV – (hole) – bVII – turnaround riff in B, two bars long
+const CH = { B: [59, 63, 66, 71], E: [59, 64, 68, 71], D: [57, 62, 66, 69], A: [57, 61, 64, 69], Fs: [58, 61, 66, 70] }, ROOT = { B: 35, E: 28, D: 38, A: 33, Fs: 30 };
+// [beat, chord, length in beats]
+const RIFF = turn => [[0, 'B', .68], [.75, 'B', .9], [1.75, 'E', .68], [2.5, 'E', 1.15], [5.5, 'D', .92], [6.5, turn, .68], [7.25, turn, .68]];
+const loops = [0, 8, 16, 24, 32, 40, 48, 56]; // beats; 0-15 filtered intro, 16 drop (frame 206), 28 break, 32 full band (frame 402)
+if (doMusic && !licensed) {
+  loops.forEach((b0, k) => RIFF(k % 2 ? 'E' : 'A').forEach(([b, c, l]) => {
+    const b1 = b0 + b; if ((b1 >= 11 && b1 < 13) || (b1 >= 28 && b1 < 31.4)) return; // the two silences that set up the drops
+    const intro = b1 < 16, full = b1 >= 32; stab(at(b1), CH[c], l * BEAT, intro ? 2.35 : full ? 1.02 : 1.2, intro ? .8 : full ? 1.2 : 1.1, intro || !full ? 1 : 0);
+    if (full) { stab(at(b1), CH[c].map(n => n + 12).slice(1, 3), l * BEAT, .4, 1.6, 1); bassNote(at(b1), ROOT[c], l * BEAT * 1.05); }
+  }));
+  // tonic ring-out under the logo
+  for (const [m, g] of [[59, 1], [63, .9], [66, .9], [71, .8], [75, .4]]) stab(at(64), [m], 1.5, g * .62, 1.1, 0); bassNote(at(64), 47, 1.5, 1.1);
+  // groove: one bar of K S KK S, one bar of syncopated answer around a hole
+  for (const b0 of [16, 24, 32, 40, 48, 56]) {
+    const cut = b0 === 24 ? 4 : 8, K = [0, 2, 2.5, 4.5, 5.5, 6.5], S = [1, 3, 5, 7];
+    K.filter(b => b < cut).forEach(b => kick(at(b0 + b), b % 1 ? .86 : 1)); S.filter(b => b < cut).forEach(b => clap(at(b0 + b), .95)); if (cut > 4) rim(at(b0 + 4), .9);
+    for (let b = 0; b < cut; b += .5) hat(at(b0 + b), b % 1 ? .95 : .5, b % 2 === 1.5 ? .06 : .024); if (b0 >= 32) for (let b = .25; b < cut; b += .5) hat(at(b0 + b), .26, .014, -.3);
+  }
+  kick(at(64), .45); clap(at(64), .4); [11.6, 12.1].forEach((b, i) => rim(at(b), .7 - i * .12)); clap(at(13.2), .28);
+  [0, 2, 4, 5.25, 8, 10].forEach(b => hat(at(b), .32, .03, -.2));
+}
+
+// ── sound design, frame-locked
+const fr = f => f / 30;
+function blip(t, m, d = .12, g = .3, pan = 0, up = 0) { const s = t * SR | 0; let p = 0; for (let i = 0; i < d * 6 * SR; i++) { const u = i / SR, f = 440 * 2 ** ((m - 69) / 12) * (1 + up * Math.exp(-u / .02)); p += f / SR; put(fx, s + i, g * (Math.sin(TAU * p) + .22 * Math.sin(TAU * 2 * p)) * env(u, .003, d), pan); } }
+function click(t, g = .5) { const s = t * SR | 0; for (let i = 0; i < .05 * SR; i++) { const u = i / SR; put(fx, s + i, g * .42 * (Math.sin(TAU * 12543 * u) * Math.exp(-u / .014) * .5 + (u > .028 ? Math.sin(TAU * 6272 * u) * Math.exp(-(u - .028) / .012) : 0) + rnd() * .5 * Math.exp(-u / .0018))); } }
+function pop(t, f0, g = .4, pan = 0) { const s = t * SR | 0; let p = 0; for (let i = 0; i < .12 * SR; i++) { const u = i / SR; p += (f0 * (1 + 1.1 * (1 - Math.exp(-u / .018)))) / SR; put(fx, s + i, g * Math.sin(TAU * p) * env(u, .002, .022), pan); } }
+function whoosh(t0, t1, peak, g, f0 = 300, f1 = 4500, sub = 0) { const s = t0 * SR | 0, L = (t1 - t0) * SR | 0, a = new SVF(), b = new SVF(); let p = 0; for (let i = 0; i < L; i++) { const x = i / L, e = x < peak ? (x / peak) ** 2.2 : (1 - (x - peak) / (1 - peak)) ** 2, fc = f0 * (f1 / f0) ** (x < peak ? x / peak : 1 - .55 * (x - peak) / (1 - peak)), n = rnd(), v = a.run(n, fc, .7, 'bp'), w = b.run(n, fc * 1.6, .9, 'bp'), pan = (x - .5) * 1.1; put(fx, s + i, g * e * v * .72, pan); put(fx, s + i, g * e * w * .16, -pan); if (sub) { p += (34 + 12 * e) / SR; put(fx, s + i, sub * e * Math.sin(TAU * p)); } } }
+function chime(t, g = .32) { [[79, 0], [83, .04], [86, .115]].forEach(([m, d], i) => blip(t + d, m, .075 + i * .03, g, (i - 1) * .25)); }
+if (doSfx) {
+  // 1 pills: one pop per message, rising with the pile
+  [3, 20, 46, 58.500, 81, 94].forEach((f, i) => pop(fr(f), [250, 330, 300, 380, 350, 420][i], .34, [-.5, .4, -.5, .1, -.4, .5][i])); blip(fr(5.5), 108.1, .11, .085, .2); blip(fr(5.5), 96, .9, .035);
+  [51, 70, 88].forEach((f, i) => pop(fr(f), 520 + i * 60, .12, [-.4, 0, -.3][i])); whoosh(fr(108), fr(130), .62, .26, 250, 2600, .16);
+  // 2 flash beat
+  whoosh(fr(141), fr(156), .4, .22, 500, 5200); [150, 156].forEach(f => blip(fr(f), 61, .03, .1, 0, 1.5)); whoosh(fr(164), fr(176), .5, .12, 900, 3000);
+  // 3 typing + folder
+  for (let i = 0; i < 12; i++) blip(fr(206.2 + i * .9), 93 + (i % 3), .006, .07, -.2 + i * .04); whoosh(fr(258), fr(274), .75, .22, 300, 3800); blip(fr(270.5), 75, .03, .3); blip(fr(273), 86, .07, .3); whoosh(fr(296), fr(314), .45, .16, 400, 2400);
+  click(fr(331.2), .75); whoosh(fr(354), fr(391), .9, .34, 350, 6800); whoosh(fr(359), fr(373), .35, .20, 300, 3500);
+  // 4 drop accepted
+  click(fr(389), .55); chime(fr(388.8), .36); whoosh(fr(396), fr(408), .6, .24, 400, 4200);
+  // 5 feature
+  for (let i = 0; i < 15; i++) blip(fr(425 + i * .85), 91 + (i % 4), .006, .06, -.2 + i * .03); whoosh(fr(450), fr(474), .42, .34, 220, 3600, .42); blip(fr(463), 75, .03, .26); blip(fr(465.5), 86, .08, .28);
+  // 6 star wipe, phone, chat bubbles
+  whoosh(fr(503), fr(538), .46, .62, 240, 6500, .5); [1319, 2637, 5274].forEach((f, i) => blip(fr(538 + i * 1.5), 69 + 12 * Math.log2(f / 440), .05, .07, .6)); [523, 583, 607].forEach((f, i) => { pop(fr(f), [430, 520, 430][i], .3, [.1, .4, .4][i]); }); whoosh(fr(579), fr(600), .4, .2, 350, 3200);
+  // 7 payoff
+  whoosh(fr(627), fr(642), .78, .26, 300, 4600); chime(fr(639), .36); whoosh(fr(654), fr(688), .35, .46, 240, 4200, .5); [664, 667, 671, 675].forEach((f, i) => blip(fr(f), [83, 86, 88, 91][i], .05, .13, [-.5, .5, -.3, .4][i]));
+  whoosh(fr(727), fr(752), .6, .42, 260, 5200, .4);
+  // 8 logo
+  [71, 78, 83, 90].forEach((m, i) => blip(fr(745 + i * 1.2), m, .5, .10, (i - 1.5) * .3)); for (let i = 0; i < 4; i++) blip(fr(771 + i * 1.7), 95 + i, .01, .06);
+}
+
+// ── mix: sidechain, glue, soft clip, tail fade
+const kicks = []; if (doMusic && !licensed) for (const b0 of [16, 24, 32, 40, 48, 56]) [0, 2, 2.5, 4.5, 5.5, 6.5].filter(b => b < (b0 === 24 ? 4 : 8)).forEach(b => kicks.push(at(b0 + b)));
+const duck = new Float32Array(N).fill(1); kicks.forEach(t => { const s = t * SR | 0; for (let i = 0; i < .2 * SR && s + i < N; i++) duck[s + i] = Math.min(duck[s + i], 1 - .45 * Math.exp(-i / SR / .07)); });
+function reverb(src, g, t60 = .9) { const o = bus(); for (let c = 0; c < 2; c++) { const combs = [1557, 1617, 1491, 1422].map(d => ({ b: new Float32Array(d + c * 23), i: 0, l: 0, k: 10 ** (-3 * d / SR / t60) })); const aps = [225, 556].map(d => ({ b: new Float32Array(d + c * 23), i: 0 })); for (let n = 0; n < N; n++) { let y = 0; const x = src[c][n]; for (const q of combs) { const v = q.b[q.i]; q.l = v * .72 + q.l * .28; q.b[q.i] = x + q.l * q.k; q.i = (q.i + 1) % q.b.length; y += v; } y *= .25; for (const a of aps) { const v = a.b[a.i], w = y + v * .5; a.b[a.i] = w; y = v - w * .5; a.i = (a.i + 1) % a.b.length; } o[c][n] = y * g; } } return o; }
+const rk = reverb(keys, .26), rf = reverb(fx, .30, 1.3), L = [new Float32Array(N), new Float32Array(N)];
+let ext = null; if (licensed) { const r = spawnSync('ffmpeg', ['-v', 'error', '-i', licensed, '-vn', '-f', 'f32le', '-ac', '2', '-ar', String(SR), '-'], { maxBuffer: 1 << 30 }); if (r.status) { console.error('Não consegui ler ' + licensed); process.exit(1); } const b = r.stdout; ext = new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + (b.length >> 2 << 2))); }
+for (let c = 0; c < 2; c++) for (let i = 0; i < N; i++) {
+  const t = i / SR, fade = t < 26.9 ? 1 : clamp((27.93 - t) / 1.03, 0, 1) ** 1.3, body = t < at(16) ? .95 : 1;
+  const music = ext ? (ext[i * 2 + c] || 0) * .8 : (drums[c][i] * .80 + bass[c][i] * .86 * duck[i] + (keys[c][i] + rk[c][i]) * .98 * (.55 + .45 * duck[i])) * body;
+  L[c][i] = Math.tanh((music + (fx[c][i] + rf[c][i]) * (ext ? .55 : .8)) * 1.18) * fade;
+}
+let pk = 0; for (const c of L) for (const v of c) pk = Math.max(pk, Math.abs(v)); const g = .97 / (pk || 1);
+const buf = Buffer.alloc(44 + N * 4); buf.write('RIFF', 0); buf.writeUInt32LE(36 + N * 4, 4); buf.write('WAVEfmt ', 8); buf.writeUInt32LE(16, 16); buf.writeUInt16LE(1, 20); buf.writeUInt16LE(2, 22); buf.writeUInt32LE(SR, 24); buf.writeUInt32LE(SR * 4, 28); buf.writeUInt16LE(4, 32); buf.writeUInt16LE(16, 34); buf.write('data', 36); buf.writeUInt32LE(N * 4, 40);
+for (let i = 0; i < N; i++) for (let c = 0; c < 2; c++) buf.writeInt16LE(Math.round(clamp(L[c][i] * g, -1, 1) * 32767), 44 + i * 4 + c * 2);
+fs.writeFileSync(out, buf); console.log(`✓ trilha ${out} (${DUR}s, 145 BPM)`);

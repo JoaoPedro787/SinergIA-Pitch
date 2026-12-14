@@ -1,0 +1,343 @@
+{
+  "brand": {
+    "name": "Workly",
+    "tagline": "Turn messages into action.",
+    "primary": "#1b5bfe"
+  },
+  "hook": {
+    "messages": [
+      "Can you check this real quick",
+      "We need an update...",
+      "What’s the status here?",
+      "Did anyone fix this yet?",
+      "Where’s the latest file?",
+      "Can you rewrite this?"
+    ],
+    "question": "Can’t keep up?"
+  },
+  "reveal": {
+    "line": "Meet your new",
+    "accent": "AI workspace"
+  },
+  "object": {
+    "title": "Raw client data",
+    "subtitle": "Folder",
+    "card": "Client Reviews",
+    "art": "reviews"
+  },
+  "app": {
+    "nav": [
+      {
+        "icon": "home",
+        "label": "Dashboard"
+      },
+      {
+        "icon": "transfer",
+        "label": "Transactions"
+      },
+      {
+        "icon": "user",
+        "label": "Accounts"
+      },
+      {
+        "icon": "chart",
+        "label": "Investments"
+      },
+      {
+        "icon": "card",
+        "label": "Credit Cards"
+      },
+      {
+        "icon": "hand",
+        "label": "Loans"
+      },
+      {
+        "icon": "tools",
+        "label": "Services"
+      },
+      {
+        "icon": "bulb",
+        "label": "My Privileges"
+      },
+      {
+        "icon": "gear",
+        "label": "Setting"
+      }
+    ],
+    "help": "Help & Resources",
+    "upgrade": "Upgrade now",
+    "button": "Select a file",
+    "or": "or",
+    "prompt": "Drag and drop a file here"
+  },
+  "feature": {
+    "kicker": "Built-in",
+    "title": "Business analytics"
+  },
+  "dashboard": {
+    "logo": "BankDash.",
+    "title": "Overview",
+    "search": "Search for something",
+    "cardsTitle": "My Cards",
+    "seeAll": "See All",
+    "cards": [
+      {
+        "label": "Balance",
+        "value": "$5,756",
+        "a": [
+          "CARD HOLDER",
+          "Eddy Cusuma"
+        ],
+        "b": [
+          "VALID THRU",
+          "12/22"
+        ],
+        "footer": "3778 **** **** 1234"
+      },
+      {
+        "label": "Balance",
+        "value": "$5,756",
+        "a": [
+          "CARD HOLDER",
+          "Eddy Cusuma"
+        ],
+        "b": [
+          "VALID THRU",
+          "12/22"
+        ],
+        "footer": "3778 **** **** 1234"
+      }
+    ],
+    "listTitle": "Recent Transaction",
+    "list": [
+      {
+        "icon": "card",
+        "title": "Deposit from my Card",
+        "sub": "28 January 2021",
+        "value": "-$850",
+        "tone": "down"
+      },
+      {
+        "icon": "transfer",
+        "title": "Deposit Online",
+        "sub": "25 January 2021",
+        "value": "+$2,500",
+        "tone": "up"
+      },
+      {
+        "icon": "user",
+        "title": "Jemi Wilson",
+        "sub": "21 January 2021",
+        "value": "+$5,400",
+        "tone": "up"
+      }
+    ],
+    "chartTitle": "Weekly Activity",
+    "legend": [
+      "Deposit",
+      "Withdraw"
+    ],
+    "bars": [
+      {
+        "label": "Sat",
+        "a": 480,
+        "b": 245
+      },
+      {
+        "label": "Sun",
+        "a": 350,
+        "b": 130
+      },
+      {
+        "label": "Mon",
+        "a": 328,
+        "b": 264
+      },
+      {
+        "label": "Tue",
+        "a": 480,
+        "b": 372
+      },
+      {
+        "label": "Wed",
+        "a": 152,
+        "b": 244
+      },
+      {
+        "label": "Thu",
+        "a": 390,
+        "b": 244
+      },
+      {
+        "label": "Fri",
+        "a": 396,
+        "b": 338
+      }
+    ],
+    "pieTitle": "Expense Statistics",
+    "pie": [
+      {
+        "label": "Entertainment",
+        "value": 30
+      },
+      {
+        "label": "Bill Expense",
+        "value": 15
+      },
+      {
+        "label": "Others",
+        "value": 35
+      },
+      {
+        "label": "Investment",
+        "value": 20
+      }
+    ],
+    "footer": [
+      "Quick Transfer",
+      "Balance History"
+    ],
+    "floats": {
+      "sales": {
+        "title": "Overall sales",
+        "value": "$56,345.98",
+        "badge": "↗ 23,5%",
+        "range": "Apr 25 - Apr 29",
+        "axis": [
+          "50k",
+          "40k",
+          "30k"
+        ],
+        "days": [
+          "Apr 25",
+          "Apr 26",
+          "Apr 27",
+          "Apr 28",
+          "Apr 29"
+        ],
+        "breakdown": [
+          [
+            "Website",
+            "$45,567.00"
+          ],
+          [
+            "Google",
+            "$4,980.00"
+          ],
+          [
+            "Others",
+            "$0.00"
+          ]
+        ]
+      },
+      "report": {
+        "title": "Sales report",
+        "filter": "Month",
+        "slices": [
+          {
+            "label": "Website",
+            "value": 50
+          },
+          {
+            "label": "Google",
+            "value": 20
+          },
+          {
+            "label": "Others",
+            "value": 30
+          }
+        ]
+      },
+      "mobile": {
+        "title": "Transactions",
+        "cardsTitle": "My Cards",
+        "add": "+ Add Card",
+        "chartTitle": "My Expense",
+        "chartValue": "$12,500"
+      }
+    }
+  },
+  "chat": {
+    "headline": [
+      "Chat",
+      "With our",
+      "AI Bot"
+    ],
+    "title": "Chat with us!",
+    "agent": "Chatbot",
+    "role": "Ai Agent",
+    "you": "You",
+    "ai": "Our Ai",
+    "messages": [
+      {
+        "from": "user",
+        "text": "Can you prepare a summary?"
+      },
+      {
+        "from": "ai",
+        "text": "Done. Want a client-ready version?"
+      },
+      {
+        "from": "user",
+        "text": "Yes, send it."
+      }
+    ],
+    "placeholder": "Write a message",
+    "footer": "Our AI ChatBot"
+  },
+  "payoff": {
+    "accent": "No more",
+    "rest": "chaos.",
+    "notificationTitle": "New Notification",
+    "notifications": [
+      "Love this summary. Sending to client.",
+      "AI found the missing details!",
+      "Approved on first pass.",
+      "Everything is finally in one place"
+    ],
+    "activity": {
+      "title": "Account Activity",
+      "subtitle": "Monthly Summary"
+    },
+    "ghost": {
+      "person": "Andrew B.",
+      "columns": [
+        "Active",
+        "+1 900 0000",
+        "Designer"
+      ],
+      "dashboard": {
+        "logo": "Manager Pro",
+        "title": "Analytics",
+        "person": "Johny L.",
+        "stats": [
+          [
+            "Total Revenue",
+            "$52.6k"
+          ],
+          [
+            "Today Revenue",
+            "$1024"
+          ],
+          [
+            "Items Sold",
+            "22"
+          ],
+          [
+            "Users Active",
+            "11"
+          ]
+        ],
+        "chart": "Report",
+        "tabs": [
+          "Day",
+          "Week",
+          "Month",
+          "Year"
+        ],
+        "side": "Visits",
+        "footer": "Recent Orders"
+      }
+    }
+  }
+}

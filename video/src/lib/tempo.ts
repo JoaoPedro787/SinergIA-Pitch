@@ -2,7 +2,7 @@
 // Um "quadro" nas cenas é sempre 1/30 s e pode ser fracionário. Só `from` e `durationInFrames` usam quadros reais (1/60 s).
 //
 // A referência tem 837 quadros. O SinergIA ganha duas cenas novas (a partir dos quadros 403 e 838), e o total da coreografia
-// original é 1234. Por cima dela, pausas.ts acrescenta tempo de leitura.
+// original é 1234. Por cima dela, pausas.ts acrescenta tempo de leitura e tira os trechos cortados.
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { antigo, novo } from "./pausas";
 

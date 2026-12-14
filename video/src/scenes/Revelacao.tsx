@@ -1,6 +1,6 @@
 import React from "react";
 import { Interactive } from "remotion";
-import { clamp, lerp, prog } from "../lib/core";
+import { clamp, ease, lerp, prog } from "../lib/core";
 import { MEET } from "../lib/motion";
 import { largura } from "../lib/texto";
 import { LARANJA, MAGENTA, mix, tema, TINTA, VIOLETA } from "../lib/theme";
@@ -9,7 +9,10 @@ import { useQuadro } from "../lib/tempo";
 type Props = { readonly linha: string; readonly destaque: string };
 
 const RevelacaoInner: React.FC<Props> = ({ linha, destaque }) => {
-  const f = useQuadro(206.5);
+  const q = useQuadro(206.5);
+  // No vídeo de 30 s a pasta não entra: a frase para na pose do quadro 250 e sai encolhendo, direto para os agentes.
+  const f = Math.min(q, 250);
+  const sai = prog(q, 249, 254, ease.inCubic);
   const base = 90.4;
   const cabe = Math.min(
     1,
@@ -42,7 +45,13 @@ const RevelacaoInner: React.FC<Props> = ({ linha, destaque }) => {
   const n = linha.length;
   const cor = prog(f, 229, 243); // o destaque vai do preto ao gradiente da marca
   return (
-    <>
+    <div
+      className="camada"
+      style={{
+        transform: `scale(${lerp(1, 0.6, sai)})`,
+        opacity: 1 - sai,
+      }}
+    >
       <div
         className="c0 display"
         style={{
@@ -84,7 +93,7 @@ const RevelacaoInner: React.FC<Props> = ({ linha, destaque }) => {
           {destaque}
         </div>
       ) : null}
-    </>
+    </div>
   );
 };
 /** Cena 3: "Conheça seu novo" e a categoria do produto, na primeira virada da música. */

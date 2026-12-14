@@ -18,15 +18,12 @@ const CENAS = (
   [
     ["1-Mensagens", 0, 126],
     ["2-Pergunta", 117, 206.5],
-    ["3-Revelacao", 206.5, 269.5],
-    ["4-Pasta", 269.5, 365],
-    ["5-Portal", 365, 403],
-    ["6-Agentes", 403, 602],
-    ["7-Painel", 602, 718],
-    ["8-Chat", 718, 838],
-    ["9-BemEstar", 838, 1036],
-    ["10-Alivio", 1036, 1140],
-    ["11-Assinatura", 1140, 1234],
+    ["3-Revelacao", 206.5, 254],
+    ["4-Agentes", 403, 602],
+    ["5-Painel", 602, 718],
+    ["6-Chat", 718, 838],
+    ["7-Alivio", 1036, 1140],
+    ["8-Assinatura", 1140, 1234],
   ] as const
 ).map(([id, a, z]) => ({
   id,

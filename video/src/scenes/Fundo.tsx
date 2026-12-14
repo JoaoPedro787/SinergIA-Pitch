@@ -1,6 +1,7 @@
 import React from "react";
 import { useQuadro } from "../lib/tempo";
-import { lerp, prog, trackN } from "../lib/core";
+import { ease, lerp, prog, trackN } from "../lib/core";
+import { cortado } from "../lib/pausas";
 import { BG_A, BG_B, BG_C, BG_D, CUT, PANEL } from "../lib/motion";
 import { rgb, tema, VIOLETA } from "../lib/theme";
 
@@ -28,7 +29,12 @@ const BEM_ESTAR = trackN([
   [1036, 2060, 1280, 0, -120, -220, 0, 900],
 ]);
 
+// Sem a pasta e o portal, a saída da revelação faz a passagem que o portal fazia: branco para cinza e as manchas entrando.
+const SEM_PASTA = cortado(300);
+
 const manchas = (f: number) => {
+  if (SEM_PASTA && f >= 249 && f < 254)
+    return BG_A(lerp(398, 403, prog(f, 249, 254)));
   if (f < 398) return null;
   if (f < 427) return BG_A(f);
   if (f < 602) return AGENTES(f);
@@ -45,6 +51,10 @@ const base = (f: number) => {
     return `rgb(${v},${v},${v})`;
   }
   if (f >= CUT.flash && f < CUT.flashEnd) return VIOLETA;
+  if (SEM_PASTA && f >= 246 && f < 254) {
+    const v = Math.round(lerp(255, 239, prog(f, 246, 254, ease.inOut)));
+    return `rgb(${v},${v},${v})`;
+  }
   if (f < CUT.panel) return "#fff";
   if (f < CUT.builtin) {
     const a = Math.round(lerp(239, 254, PANEL.bgWhite(f)));

@@ -1,5 +1,7 @@
 # SinergIA: vídeo de pitch em Remotion
 
+1920×1080, 60 fps, 41,1 s.
+
 ```bash
 npm install
 npm run dev      # abre o Remotion Studio
@@ -8,11 +10,26 @@ npm run render   # gera ../output/sinergia-pitch.mp4
 npm run lint
 ```
 
-- **Textos:** todos em `src/SinergiaPitch.tsx`, editáveis também no Studio.
-- **Uma cena só:** `npx remotion render 6-Agentes cena.mp4` (composições na pasta "Cenas").
-- **Tempos:** presos à trilha de 145 BPM. Mudar o `from` de uma cena exige ajustar `scripts/soundtrack.mjs`.
-- **Cores:** `src/lib/theme.ts`.
+## Atualizar as telas do sistema
+Com o SinergIA no ar em http://localhost:8000:
+
+```bash
+SINERGIA_SENHA=<senha de teste> npm run telas
+```
+
+O script entra como `rh` e `10040`, copia HTML, CSS e gráficos para `src/telas/telas.json` e não envia nem altera nada no sistema. Precisa do Chrome e do `uv`. As telas aparecem isoladas no Studio, na pasta "Telas-do-sistema".
+
+## Onde mexer
+- **Textos dos letreiros:** `src/SinergiaPitch.tsx`, editáveis também no Studio.
+- **Telas:** `scripts/telas.mjs` define páginas e tamanhos; `scripts/mensagens.py` monta a conversa do atestado com os templates do sistema.
+- **Tempos:** `from` e `durationInFrames` são quadros reais (60 por segundo). Dentro das cenas, um "quadro" é sempre 1/30 s, a unidade da referência (`src/lib/tempo.ts`).
+- **Trilha:** 145 BPM. Mudar o `from` de uma cena exige ajustar `scripts/soundtrack.mjs`.
 - **Movimento:** `src/lib/motion.ts` guarda as trajetórias medidas na referência. São calculadas por quadro, então não aparecem como quadros-chave no Studio.
+
+## Render final
+`npm run render` renderiza em 4K e reduz para 1080p, o que suaviza todas as bordas. O botão Render do Studio não faz isso.
+- Trecho: `npm run render -- cena.mp4 --frames=1436-1675`
+- Guardar também o 4K: `npm run render -- --4k`
 
 O Remotion é gratuito para pessoas e equipes de até 3. Acima disso, exige licença: https://www.remotion.dev/docs/license/pricing
 Fonte Inter sob a licença OFL (`public/fontes/OFL-LICENSE.txt`).

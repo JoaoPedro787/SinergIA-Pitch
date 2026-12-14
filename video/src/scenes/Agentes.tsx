@@ -246,10 +246,31 @@ const AgentesInner: React.FC<Props> = (p) => {
               fontSize: caber(p.desfecho, 1300, 134),
               color: TINTA,
               opacity: prog(f, b(12), b(12) + 3),
-              transform: at(960, 290, sDesf),
+              transform: at(960, 196, sDesf),
             }}
           >
             {p.desfecho}
+          </div>
+          {/* a pergunta continua na tela, como numa conversa, alinhada à direita do cartão */}
+          <div
+            className="o pilula"
+            style={{
+              width: wMsg,
+              height: 98,
+              background: VIOLETA,
+              borderRadius: "49px 49px 14px 49px",
+              fontSize: tamMsg,
+              fontWeight: 600,
+              boxShadow: "0 18px 50px rgba(90,40,190,.25)",
+              opacity: prog(f, b(12), b(12) + 4),
+              transform: at(
+                1440 - wMsg / 2,
+                lerp(500, 438, arrive(f, b(12), 18)),
+                lerp(0.6, 1, arrive(f, b(12), 16)),
+              ),
+            }}
+          >
+            {p.mensagem}
           </div>
           <div
             className="o"
@@ -262,7 +283,7 @@ const AgentesInner: React.FC<Props> = (p) => {
               opacity: prog(f, b(12) + 1, b(12) + 6),
               transform: at(
                 960,
-                lerp(540, 640, arrive(f, b(12) + 1, 20)),
+                lerp(540, 716, arrive(f, b(12) + 1, 20)),
                 lerp(0.3, 1, arrive(f, b(12) + 1, 18)),
               ),
             }}

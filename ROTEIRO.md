@@ -14,7 +14,7 @@ Arquivo: [output/sinergia-pitch.mp4](output/sinergia-pitch.mp4). Projeto: [video
 | 3 | 7,7–10,2 s | Frase digitada na 1ª virada da música | "Conheça seu novo RH com IA" | Virada |
 | 4 | 10,2–13,4 s | Pasta de vidro abre no lugar da palavra | "Atestados soltos", "Atestado médico" | O caos em um objeto |
 | 5 | 13,4–15,9 s | A pasta cai na página de conversa do colaborador e vira o anexo | Tela real: "Conversar com o SinergIA", "atestado.pdf" | Um gesto só |
-| 6 | 15,9–24,2 s | Três agentes recebem uma mensagem com dois pedidos | "Uma equipe de agentes": Atestados (lê e confere), Orientação (responde com fonte), Acompanhamento (cuida do retorno). Depois: "Uma resposta só." | Diferencial |
+| 6 | 15,9–24,2 s | Três agentes recebem uma mensagem com dois pedidos | "Uma equipe de agentes": Atestados (lê e confere), Orientação (responde com fonte), Acompanhamento (cuida do retorno). Entra a pergunta "Segue meu atestado. E minhas férias?", que reaparece junto das respostas em "Uma resposta só." | Diferencial |
 | 7 | 24,2–29,7 s | O início do RH sobe com três telas: fila de validação, absenteísmo por mês e início do colaborador | "Integrado", "Painel do RH" | Prova |
 | 8 | 29,7–35,4 s | Celular 3D com fitas no gradiente da marca | "Tudo pelo chat". Conversa real: "atestado.pdf" · "Confira os dados lidos do documento:" · Confirmar · "Confirmo os dados" · "Atestado registrado." | Simplicidade |
 | 9 | 35,4–42,4 s | A mensagem sem resposta da cena 1 volta e é acolhida; a música recua | "Não ando bem ultimamente" · "Teste rápido de estresse" · "Conversa com psicólogo ocupacional: encaminhado" · "Cuida de quem trabalha." | Emoção |

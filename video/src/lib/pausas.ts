@@ -9,7 +9,7 @@ export const PAUSAS = {
   mensagens: { de: 98.5, ate: 102.5, batidas: 2 },
   revelacao: { de: 246.5, ate: 250.5, batidas: 1 },
   portal: { de: 392.5, ate: 395.5, batidas: 3 },
-  agentes: { de: 496.5, ate: 499.5, batidas: 2 },
+  agentes: { de: 510, ate: 513.5, batidas: 2 },
   resposta: { de: 575, ate: 591, batidas: 2 },
   painel: { de: 695.5, ate: 701.5, batidas: 4 },
   conferencia: { de: 762.5, ate: 767.5, batidas: 3 },

@@ -3,9 +3,9 @@ import { Composition, Folder, Sequence, Still } from "remotion";
 import { SinergiaPitch } from "./SinergiaPitch";
 import { medidas, Tela, TELAS } from "./telas/Tela";
 import { ComFontes } from "./lib/texto";
-import { FPS, TOTAL } from "./lib/tempo";
+import { FPS, real, TOTAL } from "./lib/tempo";
 
-// Recortes do vídeo completo, para rever ou renderizar uma cena isolada sem duplicar textos.
+// Recortes do vídeo completo, para rever ou renderizar uma cena isolada sem duplicar textos (em quadros da coreografia original).
 const recorte = (inicio: number): React.FC => {
   const Recorte: React.FC = () => (
     <Sequence from={-inicio} name="Vídeo completo">
@@ -16,19 +16,23 @@ const recorte = (inicio: number): React.FC => {
 };
 const CENAS = (
   [
-    ["1-Mensagens", 0, 252],
-    ["2-Pergunta", 234, 414],
-    ["3-Revelacao", 414, 540],
-    ["4-Pasta", 540, 730],
-    ["5-Portal", 730, 806],
-    ["6-Agentes", 806, 1204],
-    ["7-Painel", 1204, 1436],
-    ["8-Chat", 1436, 1676],
-    ["9-BemEstar", 1676, 2072],
-    ["10-Alivio", 2072, 2280],
-    ["11-Assinatura", 2280, TOTAL],
+    ["1-Mensagens", 0, 126],
+    ["2-Pergunta", 117, 206.5],
+    ["3-Revelacao", 206.5, 269.5],
+    ["4-Pasta", 269.5, 365],
+    ["5-Portal", 365, 403],
+    ["6-Agentes", 403, 602],
+    ["7-Painel", 602, 718],
+    ["8-Chat", 718, 838],
+    ["9-BemEstar", 838, 1036],
+    ["10-Alivio", 1036, 1140],
+    ["11-Assinatura", 1140, 1234],
   ] as const
-).map(([id, a, z]) => ({ id, duracao: z - a, componente: recorte(a) }));
+).map(([id, a, z]) => ({
+  id,
+  duracao: real(z) - real(a),
+  componente: recorte(real(a)),
+}));
 
 const VerTela: React.FC<{ readonly nome: (typeof TELAS)[number] }> = ({
   nome,

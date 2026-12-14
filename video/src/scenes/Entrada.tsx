@@ -3,7 +3,8 @@ import { Interactive } from "remotion";
 import { at, clamp, ease, lerp, prog, quadComFolga } from "../lib/core";
 import { CUT, FOLDER, PANEL } from "../lib/motion";
 import { rgb, tema } from "../lib/theme";
-import { useReferencia } from "../lib/tempo";
+import { andamento } from "../lib/pausas";
+import { useQuadro, useTempo } from "../lib/tempo";
 import { Mao } from "../ui/icones";
 import { Pasta } from "../ui/Pasta";
 import { Tela } from "../telas/Tela";
@@ -20,7 +21,7 @@ const pastaSchema = {
 } as const;
 
 const PastaInner: React.FC<PastaProps> = (textos) => {
-  const f = useReferencia(269.5);
+  const f = useQuadro(269.5);
   const [cx, cy, w, h] = FOLDER.rect(f);
   const s = w / 571;
   const sq = h / w;
@@ -70,7 +71,7 @@ export const CenaPasta = Interactive.create({
 });
 
 const CursorInner: React.FC = () => {
-  const f = useReferencia(271.5);
+  const f = useQuadro(271.5);
   let x: number;
   let y: number;
   let s = 0.82;
@@ -117,13 +118,15 @@ export const Cursor = Interactive.create({
 const BALAO = { x: 1300, y: 402 };
 
 const PortalInner: React.FC<PastaProps> = (textos) => {
-  const f = useReferencia(365);
+  const f = useQuadro(365);
   const q = PANEL.quad(f);
   const b = PANEL.blur(f);
   const [oy, some] = PANEL.object(f);
   const k = 0.492 * (1 - some * 0.82);
   const vai = ease.inOut(some);
-  const [r, st] = PANEL.wave(f);
+  const [r, forca] = PANEL.wave(f);
+  const t = useTempo(365);
+  const st = forca * (1 - prog(andamento("portal", t), 0.04, 0.3)); // a onda some durante a pausa, para a tela ser lida
   const c = rgb(tema.wave).join(",");
   const fora = prog(f, 388.5, 394);
   const onda = `radial-gradient(ellipse 62% 66% at 50% 52%, rgba(${c},0) ${(r - 0.62) * 100}%, rgba(${c},${st * 0.16}) ${(r - 0.42) * 100}%, rgba(${c},${st}) ${(r - 0.04) * 100}%, rgba(${c},${st}) ${(r + lerp(0.06, 0.6, fora)) * 100}%, rgba(${c},0) ${(r + lerp(0.46, 1.3, fora)) * 100}%)`;
@@ -134,11 +137,11 @@ const PortalInner: React.FC<PastaProps> = (textos) => {
         balao.style.opacity = String(prog(f, 386.5, 389));
         balao.style.transformOrigin = "100% 50%";
         balao.style.scale = String(
-          lerp(0.5, 1, prog(f, 386.5, 396, ease.outExpo)),
+          lerp(0.5, 1, prog(f, 386.5, 392.5, ease.outExpo)),
         );
       }
       const digitando = raiz.getElementById("digitando");
-      if (digitando) digitando.style.opacity = String(prog(f, 391, 394));
+      if (digitando) digitando.style.opacity = String(prog(f, 391, 392.5));
     },
     [f],
   );

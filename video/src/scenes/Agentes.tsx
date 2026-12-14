@@ -43,7 +43,7 @@ const IDA = [121, 134];
 const VOLTA = [137, 144];
 
 const AgentesInner: React.FC<Props> = (p) => {
-  const f = useQuadro();
+  const f = useQuadro(403, 0);
   const sai = prog(f, b(12) - 7, b(12) + 1, ease.inCubic); // cartões e linhas saem
   const fim = prog(f, 190, 199, ease.inCubic); // a cena encolhe para o corte
   const sobe = prog(f, 42, 60, ease.inOut);
@@ -155,7 +155,7 @@ const AgentesInner: React.FC<Props> = (p) => {
       {agentes.map(([nome, funcao, ic, cor], i) => {
         const ini = b(5 + i);
         if (f < ini || f > b(12) + 1) return null;
-        const e = arrive(f, ini, 18);
+        const e = arrive(f, ini, 11); // assenta antes da pausa
         const ativo = i < 2 ? prog(f, IDA[1] - 1 + i, IDA[1] + 4 + i) : 0;
         return (
           <div

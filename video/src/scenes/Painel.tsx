@@ -1,10 +1,11 @@
 import React from "react";
 import { Interactive } from "remotion";
-import { at, clamp, lerp, prog } from "../lib/core";
+import { at, clamp, ease, lerp, prog } from "../lib/core";
 import { CUT, FEATURE, STAR } from "../lib/motion";
 import { caber, Letras } from "../lib/texto";
 import { mix, tema, TINTA } from "../lib/theme";
-import { useReferencia } from "../lib/tempo";
+import { andamento } from "../lib/pausas";
+import { useQuadro, useTempo } from "../lib/tempo";
 import { Recorte } from "../telas/Recorte";
 
 type Props = { readonly palavra: string; readonly recurso: string };
@@ -32,7 +33,8 @@ const Flutua: React.FC<{
   ) : null;
 
 const PainelInner: React.FC<Props> = ({ palavra, recurso }) => {
-  const f = useReferencia(403);
+  const f = useQuadro(602, 403);
+  const tempo = useTempo(602);
   const s = FEATURE.title(f);
   const y = FEATURE.titleY(f);
   const tinta = FEATURE.tint(f);
@@ -83,26 +85,35 @@ const PainelInner: React.FC<Props> = ({ palavra, recurso }) => {
           {recurso}
         </div>
       ) : null}
-      {f >= CUT.dashboard && FEATURE.windowY(f) < 1085 ? (
-        <div
-          className="o janela"
-          style={{
-            transform: `translate(239px,${FEATURE.windowY(f) - 4}px)`,
-            opacity: lerp(0.9, 1, prog(f, 480, 504)),
-          }}
-        >
-          <Recorte nome="rhInicio" escala={1442 / 1200} />
-        </div>
-      ) : null}
-      <Flutua x={1420} y={FEATURE.phoneY(f) - 23.5} w={341} h={900} r={34}>
-        <Recorte nome="inicioCelular" escala={341 / 360} />
-      </Flutua>
-      <Flutua x={100} y={FEATURE.salesY(f) - 34.5} w={350} h={340} r={13}>
-        <Recorte nome="fila" escala={350 / 438} />
-      </Flutua>
-      <Flutua x={675} y={FEATURE.reportY(f) - 10.5} w={520} h={580} r={15}>
-        <Recorte nome="absenteismo" escala={520 / 548} />
-      </Flutua>
+      {/* aproximação lenta durante a pausa, ancorada no canto onde a estrela está presa */}
+      <div
+        className="camada"
+        style={{
+          transformOrigin: `242px ${FEATURE.windowY(f) + 2.5}px`,
+          scale: String(1 + 0.03 * ease.inOut(andamento("painel", tempo))),
+        }}
+      >
+        {f >= CUT.dashboard && FEATURE.windowY(f) < 1085 ? (
+          <div
+            className="o janela"
+            style={{
+              transform: `translate(239px,${FEATURE.windowY(f) - 4}px)`,
+              opacity: lerp(0.9, 1, prog(f, 480, 504)),
+            }}
+          >
+            <Recorte nome="rhInicio" escala={1442 / 1200} />
+          </div>
+        ) : null}
+        <Flutua x={1420} y={FEATURE.phoneY(f) - 23.5} w={341} h={900} r={34}>
+          <Recorte nome="inicioCelular" escala={341 / 360} />
+        </Flutua>
+        <Flutua x={100} y={FEATURE.salesY(f) - 34.5} w={350} h={340} r={13}>
+          <Recorte nome="fila" escala={350 / 438} />
+        </Flutua>
+        <Flutua x={675} y={FEATURE.reportY(f) - 10.5} w={520} h={580} r={15}>
+          <Recorte nome="absenteismo" escala={520 / 548} />
+        </Flutua>
+      </div>
     </>
   );
 };
@@ -142,7 +153,7 @@ const estrela = (x: number, y: number, r: number, rot: number) => {
   );
 };
 const EstrelaInner: React.FC = () => {
-  const f = useReferencia(465.5);
+  const f = useQuadro(664.5, 465.5);
   const [x, y0, r, rot] = STAR(f);
   const y = f < 503 ? FEATURE.windowY(f) + 2.5 : y0;
   const hi = f < 521.5 ? prog(f, 506, 520) : 0;

@@ -4,12 +4,12 @@ import { clamp, lerp, prog } from "../lib/core";
 import { MEET } from "../lib/motion";
 import { largura } from "../lib/texto";
 import { LARANJA, MAGENTA, mix, tema, TINTA, VIOLETA } from "../lib/theme";
-import { useReferencia } from "../lib/tempo";
+import { useQuadro } from "../lib/tempo";
 
 type Props = { readonly linha: string; readonly destaque: string };
 
 const RevelacaoInner: React.FC<Props> = ({ linha, destaque }) => {
-  const f = useReferencia(206.5);
+  const f = useQuadro(206.5);
   const base = 90.4;
   const cabe = Math.min(
     1,

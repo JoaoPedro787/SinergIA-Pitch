@@ -4,7 +4,7 @@ import { at, clamp, lerp, prog } from "../lib/core";
 import { PAYOFF } from "../lib/motion";
 import { caber } from "../lib/texto";
 import { mix, tema, TINTA } from "../lib/theme";
-import { useReferencia } from "../lib/tempo";
+import { useQuadro } from "../lib/tempo";
 import { Icone } from "../ui/icones";
 import { Atividade, Fantasmas } from "../ui/Fantasmas";
 
@@ -28,7 +28,7 @@ const AlivioInner: React.FC<Props> = ({
   aviso3,
   aviso4,
 }) => {
-  const f = useReferencia(639);
+  const f = useQuadro(1036, 639);
   const rola = PAYOFF.scroll(f);
   const t = prog(f, 640, 668);
   const [ax, ay, aw] = PAYOFF.activity(f);

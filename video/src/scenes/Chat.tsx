@@ -5,7 +5,7 @@ import { PHONE } from "../lib/motion";
 import { fita, retalho, RIBBON_MOTION as RM, SHARDS } from "../lib/ribbons";
 import { largura } from "../lib/texto";
 import { mix, rgb, tema, TINTA } from "../lib/theme";
-import { useReferencia } from "../lib/tempo";
+import { useQuadro } from "../lib/tempo";
 import { Celular } from "../ui/Celular";
 
 const circulos = (ctx: CanvasRenderingContext2D, f: number) => {
@@ -118,7 +118,7 @@ type Props = {
   readonly titulo3: string;
 };
 const ChatInner: React.FC<Props> = ({ titulo1, titulo2, titulo3 }) => {
-  const f = useReferencia(519);
+  const f = useQuadro(718, 519);
   const titulos = [titulo1, titulo2, titulo3];
   const cabe = Math.min(
     1,

@@ -3,11 +3,11 @@ import { Interactive } from "remotion";
 import { arrive, at } from "../lib/core";
 import { LOGO } from "../lib/motion";
 import { caber } from "../lib/texto";
-import { useReferencia } from "../lib/tempo";
+import { useQuadro } from "../lib/tempo";
 import { NomeMarca, Simbolo } from "../ui/base";
 
 const AssinaturaInner: React.FC<{ readonly slogan: string }> = ({ slogan }) => {
-  const f = useReferencia(743);
+  const f = useQuadro(1140, 743);
   const palavras = slogan.split(" ");
   const passo = Math.min(LOGO.word.step, 9 / Math.max(1, palavras.length - 1));
   return (

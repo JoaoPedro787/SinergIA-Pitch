@@ -29,6 +29,7 @@
   "scripts": {
     "dev": "remotion studio",
     "telas": "node scripts/telas.mjs",
+    "tempos": "node scripts/tempos.mjs",
     "trilha": "node scripts/soundtrack.mjs -o public/trilha.wav",
     "render": "node scripts/render.mjs",
     "build": "remotion bundle",

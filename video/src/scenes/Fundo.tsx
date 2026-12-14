@@ -55,7 +55,7 @@ const base = (f: number) => {
 
 /** Fundo único do vídeo: cinza, branco, flash violeta e as duas manchas de cor que orbitam o quadro. */
 export const Fundo: React.FC = () => {
-  const f = useQuadro();
+  const f = useQuadro(0);
   const m = manchas(f);
   return (
     <div className="camada" style={{ background: base(f) }}>

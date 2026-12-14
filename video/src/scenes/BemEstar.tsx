@@ -19,7 +19,7 @@ const b = (k: number) => k * BATIDA - 0.6;
 const PERGUNTAS = 8;
 
 const BemEstarInner: React.FC<Props> = (p) => {
-  const f = useQuadro();
+  const f = useQuadro(838, 0);
   const sobe = prog(f, 43, 60, ease.inOut); // a frase cede o centro ao cartão
   const troca = prog(f, b(10) - 5, b(10) + 8, ease.inOut);
   const sai = prog(f, b(13) - 10, b(13), ease.inCubic);

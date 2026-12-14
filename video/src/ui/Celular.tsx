@@ -42,7 +42,7 @@ const Cascas: React.FC<{
 
 // Quando cada mensagem chega: anexo, dados lidos, confirmação e resposta
 const [C0] = PHONE.chat;
-const C1 = 558; // mais cedo que na referência, para dar tempo de ler os dados e ver os botões
+const C1 = 554; // mais cedo que na referência, para dar tempo de ler os dados e ver os botões
 const CLIQUE = 595;
 const C2 = 598;
 const C3 = 608;
@@ -68,7 +68,7 @@ const animaConversa = (raiz: ShadowRoot, f: number) => {
   const chega = (e: HTMLElement, ini: number, lado: string) => {
     e.style.opacity = String(prog(f, ini, ini + 4));
     e.style.transformOrigin = lado;
-    e.style.scale = String(lerp(0.6, 1, prog(f, ini, ini + 12, ease.outExpo)));
+    e.style.scale = String(lerp(0.6, 1, prog(f, ini, ini + 9, ease.outExpo)));
   };
   chega(anexo, C0, "100% 100%");
   if (!confirmado) chega(lidos, C1, "0 0");
@@ -91,7 +91,7 @@ const animaConversa = (raiz: ShadowRoot, f: number) => {
     rola = lerp(
       rola,
       Math.max(rola, ate(e)),
-      prog(f, ini - 1, ini + 11, ease.outExpo),
+      prog(f, ini - 1, ini + 8, ease.outExpo),
     );
   for (const e of area.children)
     if (e instanceof HTMLElement) e.style.translate = `0 ${-rola}px`;

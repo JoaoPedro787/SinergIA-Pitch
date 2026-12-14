@@ -3,7 +3,7 @@ import { Interactive } from "remotion";
 import { at, clamp } from "../lib/core";
 import { PILLS } from "../lib/motion";
 import { caber, largura } from "../lib/texto";
-import { useReferencia } from "../lib/tempo";
+import { useQuadro } from "../lib/tempo";
 
 type Props = {
   readonly frase1: string;
@@ -17,7 +17,7 @@ const NEGRITO = { peso: 700, entreletra: "-0.012em" };
 
 /** Cena 1: as mensagens que o RH recebe caem e se empilham. */
 const PilulasInner: React.FC<Props> = (props) => {
-  const f = useReferencia(0);
+  const f = useQuadro(0);
   const frases = [
     props.frase1,
     props.frase2,

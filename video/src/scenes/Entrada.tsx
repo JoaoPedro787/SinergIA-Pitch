@@ -1,12 +1,12 @@
-import React from "react";
+import React, { useCallback } from "react";
 import { Interactive } from "remotion";
 import { at, clamp, ease, lerp, prog, quadComFolga } from "../lib/core";
 import { CUT, FOLDER, PANEL } from "../lib/motion";
-import { rgb, tema, VIOLETA } from "../lib/theme";
+import { rgb, tema } from "../lib/theme";
 import { useReferencia } from "../lib/tempo";
-import { B, Ic, T } from "../ui/base";
-import { Icone, Mao, NomeIcone } from "../ui/icones";
+import { Mao } from "../ui/icones";
 import { Pasta } from "../ui/Pasta";
+import { Tela } from "../telas/Tela";
 
 type PastaProps = {
   readonly titulo: string;
@@ -20,7 +20,7 @@ const pastaSchema = {
 } as const;
 
 const PastaInner: React.FC<PastaProps> = (textos) => {
-  const f = useReferencia(270);
+  const f = useReferencia(269.5);
   const [cx, cy, w, h] = FOLDER.rect(f);
   const s = w / 571;
   const sq = h / w;
@@ -70,7 +70,7 @@ export const CenaPasta = Interactive.create({
 });
 
 const CursorInner: React.FC = () => {
-  const f = useReferencia(272);
+  const f = useReferencia(271.5);
   let x: number;
   let y: number;
   let s = 0.82;
@@ -113,42 +113,35 @@ export const Cursor = Interactive.create({
   layout: "absolute-fill",
 });
 
-// Menu real do colaborador (servicos/a0/web/visual.py)
-const MENU: readonly (readonly [NomeIcone, string])[] = [
-  ["casa", "Início"],
-  ["chat", "Conversar"],
-  ["arquivoMais", "Registrar ausência"],
-  ["prancheta", "Meus atestados"],
-  ["caixa", "Mensagens"],
-  ["usuario", "Meus dados"],
-];
+// onde o balão do anexo aparece, em pixels do portal (1600 × 850)
+const BALAO = { x: 1300, y: 402 };
 
-type PortalProps = PastaProps & {
-  readonly botao: string;
-  readonly ou: string;
-  readonly instrucao: string;
-};
-const PortalInner: React.FC<PortalProps> = ({
-  botao,
-  ou,
-  instrucao,
-  ...textos
-}) => {
+const PortalInner: React.FC<PastaProps> = (textos) => {
   const f = useReferencia(365);
   const q = PANEL.quad(f);
   const b = PANEL.blur(f);
-  const g = PANEL.box(f);
-  const L = lerp(450, 423, g);
-  const tp = lerp(336, 317, g);
-  const W = lerp(1147, 1174, g) - L;
-  const H = lerp(653, 655, g) - tp;
-  const pr = PANEL.prompt(f);
   const [oy, some] = PANEL.object(f);
   const k = 0.492 * (1 - some * 0.82);
+  const vai = ease.inOut(some);
   const [r, st] = PANEL.wave(f);
   const c = rgb(tema.wave).join(",");
   const fora = prog(f, 388.5, 394);
   const onda = `radial-gradient(ellipse 62% 66% at 50% 52%, rgba(${c},0) ${(r - 0.62) * 100}%, rgba(${c},${st * 0.16}) ${(r - 0.42) * 100}%, rgba(${c},${st}) ${(r - 0.04) * 100}%, rgba(${c},${st}) ${(r + lerp(0.06, 0.6, fora)) * 100}%, rgba(${c},0) ${(r + lerp(0.46, 1.3, fora)) * 100}%)`;
+  const anima = useCallback(
+    (raiz: ShadowRoot) => {
+      const balao = raiz.getElementById("msg-v1");
+      if (balao) {
+        balao.style.opacity = String(prog(f, 386.5, 389));
+        balao.style.transformOrigin = "100% 50%";
+        balao.style.scale = String(
+          lerp(0.5, 1, prog(f, 386.5, 396, ease.outExpo)),
+        );
+      }
+      const digitando = raiz.getElementById("digitando");
+      if (digitando) digitando.style.opacity = String(prog(f, 391, 394));
+    },
+    [f],
+  );
   return (
     <div
       className="camada"
@@ -166,79 +159,24 @@ const PortalInner: React.FC<PortalProps> = ({
         }}
       >
         <div className="portal">
-          <div
-            className="onda"
-            style={{ background: st < 0.01 ? undefined : onda }}
-          />
-          <div className="divisa" />
-          {MENU.map(([ic, t], i) => {
-            const y = 150 + i * 72;
-            const on = i === 1;
-            return (
-              <React.Fragment key={t}>
-                {on ? (
-                  <B
-                    x={1}
-                    y={y - 28}
-                    w={7}
-                    h={56}
-                    bg={VIOLETA}
-                    estilo={{ borderRadius: "0 8px 8px 0" }}
-                  />
-                ) : null}
-                <Ic
-                  x={62}
-                  y={y}
-                  s={29}
-                  nome={ic}
-                  cor={on ? VIOLETA : "#a3a3ab"}
-                />
-                <T
-                  x={94}
-                  y={y}
-                  t={t}
-                  s={22}
-                  cor={on ? VIOLETA : "#9d9da6"}
-                  max={180}
-                />
-              </React.Fragment>
-            );
-          })}
-          <T x={41} y={741} t="Ana Souza" s={21} p={600} cor="#5b5b63" />
-          <T x={41} y={770} t="Funcionário" s={18} cor="#9d9da6" />
-          <div
-            className="abs"
-            style={{ left: L, top: tp, width: W, height: H }}
-          >
-            <svg style={{ overflow: "visible" }}>
-              <rect
-                width={W}
-                height={H}
-                rx="18"
-                fill="none"
-                stroke="#c9ccd2"
-                strokeWidth="3.2"
-                strokeDasharray="11 9"
-                opacity={lerp(0.55, 1, prog(f, 384, 392))}
-              />
-            </svg>
+          <div className="onda">
             <div
               className="abs"
               style={{
-                inset: 0,
-                opacity: pr,
-                transform: `scale(${lerp(0.8, 1, ease.outCubic(pr))})`,
+                left: 0,
+                top: 0,
+                transform: `scale(${1600 / 1333})`,
+                transformOrigin: "0 0",
               }}
             >
-              <div className="botao">
-                <div style={{ width: 31, height: 31 }}>
-                  <Icone nome="envio" traco={2.2} />
-                </div>
-                {botao}
-              </div>
-              <T x={W / 2} y={202} t={ou} s={21} p={400} cor="#7d8084" al="c" />
-              <T x={W / 2} y={246} t={instrucao} s={25} cor="#3f4348" al="c" />
+              <Tela nome="chatDesktop" anima={anima} />
             </div>
+            {st < 0.01 ? null : (
+              <div
+                className="abs"
+                style={{ inset: 0, background: onda, mixBlendMode: "multiply" }}
+              />
+            )}
           </div>
           {some < 1 ? (
             <Pasta
@@ -248,7 +186,7 @@ const PortalInner: React.FC<PortalProps> = ({
               leque={1}
               entra={1}
               style={{
-                transform: `translate(${811 - (571 * k) / 2 + some * 4}px,${498 + oy - (571 * k) / 2}px) scale(${k},${k * 0.99})`,
+                transform: `translate(${lerp(811, BALAO.x, vai) - (571 * k) / 2}px,${lerp(498 + oy * (1 - some), BALAO.y, vai) - (571 * k) / 2}px) scale(${k},${k * 0.99})`,
                 opacity: 1 - clamp((some - 0.45) / 0.55) * 0.85,
               }}
             />
@@ -265,8 +203,5 @@ export const Portal = Interactive.create({
   layout: "absolute-fill",
   schema: {
     ...pastaSchema,
-    botao: { type: "string", default: "", description: "Botão" },
-    ou: { type: "string", default: "", description: "Separador" },
-    instrucao: { type: "string", default: "", description: "Instrução" },
   },
 });

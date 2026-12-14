@@ -5,12 +5,7 @@ import { CUT, FEATURE, STAR } from "../lib/motion";
 import { caber, Letras } from "../lib/texto";
 import { mix, tema, TINTA } from "../lib/theme";
 import { useReferencia } from "../lib/tempo";
-import {
-  CartaoColaborador,
-  CartaoFila,
-  CartaoTipos,
-  PainelRH,
-} from "../ui/Janela";
+import { Recorte } from "../telas/Recorte";
 
 type Props = { readonly palavra: string; readonly recurso: string };
 
@@ -93,20 +88,20 @@ const PainelInner: React.FC<Props> = ({ palavra, recurso }) => {
           className="o janela"
           style={{
             transform: `translate(239px,${FEATURE.windowY(f) - 4}px)`,
-            background: `rgba(255,255,255,${lerp(0.62, 0.97, prog(f, 480, 504))})`,
+            opacity: lerp(0.9, 1, prog(f, 480, 504)),
           }}
         >
-          <PainelRH />
+          <Recorte nome="rhInicio" escala={1442 / 1200} />
         </div>
       ) : null}
       <Flutua x={1420} y={FEATURE.phoneY(f) - 23.5} w={341} h={900} r={34}>
-        <CartaoColaborador />
+        <Recorte nome="inicioCelular" escala={341 / 360} />
       </Flutua>
-      <Flutua x={129} y={FEATURE.salesY(f) - 34.5} w={293} h={255} r={14}>
-        <CartaoFila />
+      <Flutua x={100} y={FEATURE.salesY(f) - 34.5} w={350} h={340} r={13}>
+        <Recorte nome="fila" escala={350 / 438} />
       </Flutua>
-      <Flutua x={389} y={FEATURE.reportY(f) - 10.5} w={238} h={221} r={14}>
-        <CartaoTipos />
+      <Flutua x={675} y={FEATURE.reportY(f) - 10.5} w={520} h={580} r={15}>
+        <Recorte nome="absenteismo" escala={520 / 548} />
       </Flutua>
     </>
   );
@@ -147,7 +142,7 @@ const estrela = (x: number, y: number, r: number, rot: number) => {
   );
 };
 const EstrelaInner: React.FC = () => {
-  const f = useReferencia(466);
+  const f = useReferencia(465.5);
   const [x, y0, r, rot] = STAR(f);
   const y = f < 503 ? FEATURE.windowY(f) + 2.5 : y0;
   const hi = f < 521.5 ? prog(f, 506, 520) : 0;

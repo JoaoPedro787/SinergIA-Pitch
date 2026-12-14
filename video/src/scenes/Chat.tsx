@@ -116,18 +116,8 @@ type Props = {
   readonly titulo1: string;
   readonly titulo2: string;
   readonly titulo3: string;
-  readonly pedido: string;
-  readonly resposta: string;
-  readonly confirma: string;
 };
-const ChatInner: React.FC<Props> = ({
-  titulo1,
-  titulo2,
-  titulo3,
-  pedido,
-  resposta,
-  confirma,
-}) => {
+const ChatInner: React.FC<Props> = ({ titulo1, titulo2, titulo3 }) => {
   const f = useReferencia(519);
   const titulos = [titulo1, titulo2, titulo3];
   const cabe = Math.min(
@@ -139,7 +129,7 @@ const ChatInner: React.FC<Props> = ({
   return (
     <>
       <Tela f={f} pinta={atras} />
-      <Celular f={f} pedido={pedido} resposta={resposta} confirma={confirma} />
+      <Celular f={f} />
       <Tela f={f} pinta={frente} />
       {titulos.map((t, i) =>
         f >= 590 + i * 1.4 ? (
@@ -169,16 +159,5 @@ export const Chat = Interactive.create({
     titulo1: { type: "string", default: "", description: "Título, linha 1" },
     titulo2: { type: "string", default: "", description: "Título, linha 2" },
     titulo3: { type: "string", default: "", description: "Título, linha 3" },
-    pedido: {
-      type: "string",
-      default: "",
-      description: "Mensagem do colaborador",
-    },
-    resposta: {
-      type: "string",
-      default: "",
-      description: "Resposta do agente",
-    },
-    confirma: { type: "string", default: "", description: "Confirmação" },
   },
 });

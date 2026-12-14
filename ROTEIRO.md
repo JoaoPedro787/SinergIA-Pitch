@@ -1,6 +1,6 @@
 # Roteiro: pitch do SinergIA
 
-Vídeo de 41,1 s para RH de empresas. 1920×1080, 60 fps, sem narração, com trilha e efeitos.
+Vídeo de 50,6 s para RH de empresas. 1920×1080, 60 fps, sem narração, com trilha e efeitos.
 Arquivo: [output/sinergia-pitch.mp4](output/sinergia-pitch.mp4). Projeto: [video/](video/).
 
 **Ideia central:** o RH vive cobrado por mensagens soltas. O SinergIA resolve a rotina e devolve tempo para cuidar das pessoas.
@@ -9,17 +9,19 @@ Arquivo: [output/sinergia-pitch.mp4](output/sinergia-pitch.mp4). Projeto: [video
 
 | # | Tempo | O que se vê | Texto na tela | Função |
 |---|---|---|---|---|
-| 1 | 0,0–3,9 s | Seis mensagens caem e se empilham | "Recebeu meu atestado?" · "Cadê o atestado do João?" · "Já abonou?" · "Posso vender férias?" · "Ele volta quando?" · "Não ando bem ultimamente" | Dor |
-| 2 | 3,9–6,9 s | Pergunta sozinha, flash violeta | "Dá conta de tudo?" | Ferida |
-| 3 | 6,9–9,0 s | Frase digitada na 1ª virada da música | "Conheça seu novo RH com IA" | Virada |
-| 4 | 9,0–12,2 s | Pasta de vidro abre no lugar da palavra | "Atestados soltos", "Atestado médico" | O caos em um objeto |
-| 5 | 12,2–13,4 s | A pasta cai na página de conversa do colaborador e vira o anexo | Tela real: "Conversar com o SinergIA", "atestado.pdf" | Um gesto só |
-| 6 | 13,4–20,1 s | Três agentes recebem uma mensagem com dois pedidos | "Uma equipe de agentes": Atestados (lê e confere), Orientação (responde com fonte), Acompanhamento (cuida do retorno). Depois: "Uma resposta só." | Diferencial |
-| 7 | 20,1–23,9 s | O início do RH sobe com três telas: fila de validação, absenteísmo por mês e início do colaborador | "Integrado", "Painel do RH" | Prova |
-| 8 | 23,9–27,9 s | Celular 3D com fitas no gradiente da marca | "Tudo pelo chat". Conversa real: "atestado.pdf" · "Confira os dados lidos do documento:" · Confirmar · "Confirmo os dados" · "Atestado registrado." | Simplicidade |
-| 9 | 27,9–34,5 s | A mensagem sem resposta da cena 1 volta e é acolhida; a música recua | "Não ando bem ultimamente" · "Teste rápido de estresse" · "Conversa com psicólogo ocupacional: encaminhado" · "Cuida de quem trabalha." | Emoção |
-| 10 | 34,5–38,0 s | Avisos bons chegam da câmera | "Chega de correria." · "Atestado recebido e validado." · "Férias: respondido, com a fonte." · "Retorno confirmado: dia 15." · "Apoio psicológico encaminhado." | Depois |
-| 11 | 38,0–41,1 s | Os dois círculos se cruzam e formam o símbolo | "SinergIA" · "A IA cuida da rotina. O RH, das pessoas." | Assinatura |
+| 1 | 0,0–4,9 s | Seis mensagens caem e se empilham | "Recebeu meu atestado?" · "Cadê o atestado do João?" · "Já abonou?" · "Posso vender férias?" · "Ele volta quando?" · "Não ando bem ultimamente" | Dor |
+| 2 | 4,9–7,7 s | Pergunta sozinha, flash violeta | "Dá conta de tudo?" | Ferida |
+| 3 | 7,7–10,2 s | Frase digitada na 1ª virada da música | "Conheça seu novo RH com IA" | Virada |
+| 4 | 10,2–13,4 s | Pasta de vidro abre no lugar da palavra | "Atestados soltos", "Atestado médico" | O caos em um objeto |
+| 5 | 13,4–15,9 s | A pasta cai na página de conversa do colaborador e vira o anexo | Tela real: "Conversar com o SinergIA", "atestado.pdf" | Um gesto só |
+| 6 | 15,9–24,2 s | Três agentes recebem uma mensagem com dois pedidos | "Uma equipe de agentes": Atestados (lê e confere), Orientação (responde com fonte), Acompanhamento (cuida do retorno). Depois: "Uma resposta só." | Diferencial |
+| 7 | 24,2–29,7 s | O início do RH sobe com três telas: fila de validação, absenteísmo por mês e início do colaborador | "Integrado", "Painel do RH" | Prova |
+| 8 | 29,7–35,4 s | Celular 3D com fitas no gradiente da marca | "Tudo pelo chat". Conversa real: "atestado.pdf" · "Confira os dados lidos do documento:" · Confirmar · "Confirmo os dados" · "Atestado registrado." | Simplicidade |
+| 9 | 35,4–42,4 s | A mensagem sem resposta da cena 1 volta e é acolhida; a música recua | "Não ando bem ultimamente" · "Teste rápido de estresse" · "Conversa com psicólogo ocupacional: encaminhado" · "Cuida de quem trabalha." | Emoção |
+| 10 | 42,4–47,1 s | Avisos bons chegam da câmera | "Chega de correria." · "Atestado recebido e validado." · "Férias: respondido, com a fonte." · "Retorno confirmado: dia 15." · "Apoio psicológico encaminhado." | Depois |
+| 11 | 47,1–50,6 s | Os dois círculos se cruzam e formam o símbolo | "SinergIA" · "A IA cuida da rotina. O RH, das pessoas." | Assinatura |
+
+As cenas com mais texto param por até 1,7 s no ponto em que ele já está assentado, sempre em batidas inteiras da música.
 
 As cenas 1 e 10 são espelho: cada aviso do fim responde a uma mensagem do começo.
 

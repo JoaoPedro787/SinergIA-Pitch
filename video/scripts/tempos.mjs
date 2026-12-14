@@ -1,24 +1,20 @@
 #!/usr/bin/env node
-// Reescreve `from` e `durationInFrames` de src/SinergiaPitch.tsx a partir das pausas de src/lib/pausas.ts.
+// Reescreve `from` e `durationInFrames` de src/SinergiaPitch.tsx a partir dos cortes e das pausas de src/lib/pausas.ts.
 import fs from "node:fs";
-import { novo } from "../src/lib/pausas.ts";
+import { BATIDA, novo } from "../src/lib/pausas.ts";
 
 // começo e fim de cada camada na coreografia original (quadros de 1/30 s)
 const CAMADAS = {
   "1 · Mensagens": [0, 126],
   "2 · Pergunta": [117, 206.5],
   Bolinha: [31.5, 163.5],
-  "3 · Revelação": [206.5, 305],
-  "4 · Pasta": [269.5, 365],
-  "5 · Portal": [365, 403],
-  Cursor: [271.5, 400],
-  "6 · Agentes": [403, 602],
-  "7 · Painel do RH": [602, 718],
-  "8 · Chat": [718, 838],
+  "3 · Revelação": [206.5, 403 - 12 * BATIDA], // até o corte da pasta
+  "4 · Agentes": [403, 602],
+  "5 · Painel do RH": [602, 718],
+  "6 · Chat": [718, 838],
   Estrela: [664.5, 746],
-  "9 · Bem-estar": [838, 1036],
-  "10 · Alívio": [1036, 1140],
-  "11 · Assinatura": [1140, 1234],
+  "7 · Alívio": [1036, 1140],
+  "8 · Assinatura": [1140, 1234],
 };
 const arquivo = "src/SinergiaPitch.tsx";
 let s = fs.readFileSync(arquivo, "utf8");

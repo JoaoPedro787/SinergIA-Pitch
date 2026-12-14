@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Trilha original do SinergIA, estendida e presa às pausas de src/lib/pausas.ts. Adaptada de saas-presentation-pitch/scripts/soundtrack.mjs.
+// Trilha original do SinergIA, presa aos cortes e às pausas de src/lib/pausas.ts. Adaptada de saas-presentation-pitch/scripts/soundtrack.mjs.
 // Synthesises the original house soundtrack + sound design, locked to the picture.
 //   node soundtrack.mjs -o track.wav [--config pitch.json] [--no-music] [--no-sfx] [--key 0] [--music licensed.mp3]
 // Structure measured on the reference: 145 BPM, 8-beat loops, every section change lands on a scene cut.
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { novo, PAUSAS } from '../src/lib/pausas.ts';
+import { cortado, novo, PAUSAS } from '../src/lib/pausas.ts';
 
 const argv = process.argv.slice(2), arg = n => { const i = argv.indexOf(n); return i < 0 ? null : argv[i + 1]; }, has = n => argv.includes(n);
 const out = arg('-o') || 'track.wav', cfg = arg('--config') ? (JSON.parse(fs.readFileSync(arg('--config'), 'utf8')).audio || {}) : {};
@@ -46,15 +46,14 @@ function bassNote(t, m, len, g = 1) { const s = t * SR | 0, a = new SVF(); let p
 const CH = { B: [59, 63, 66, 71], E: [59, 64, 68, 71], D: [57, 62, 66, 69], A: [57, 61, 64, 69], Fs: [58, 61, 66, 70] }, ROOT = { B: 35, E: 28, D: 38, A: 33, Fs: 30 };
 // [beat, chord, length in beats]
 const RIFF = turn => [[0, 'B', .68], [.75, 'B', .9], [1.75, 'E', .68], [2.5, 'E', 1.15], [5.5, 'D', .92], [6.5, turn, .68], [7.25, turn, .68]];
-// Seções, em batidas: cada uma recomeça o riff. fino = sem graves; leve = sem bateria nem baixo (cena do bem-estar).
+// Seções, em batidas: cada uma recomeça o riff. fino = sem graves; leve = sem bateria nem baixo (hoje sem uso).
 // Os vãos entre seções são silêncios que preparam as viradas. Os inícios vêm dos cortes, já contando as pausas de leitura.
 const B = f => Math.round((novo(f) - T0 * 30) / (BEAT * 30)); // batida em que cai um quadro da coreografia
-const C = { flash: B(142), revela: B(206), arremesso: B(353), agentes: B(403), integrado: B(602), bem: B(838), chega: B(1036), fim: B(1197.2) };
+// A pasta e o bem-estar saíram do vídeo (CORTES): a revelação vai direto aos agentes e o chat, direto aos avisos.
+const C = { flash: B(142), revela: B(206), agentes: B(403), integrado: B(602), chega: B(1036), fim: B(1197.2) };
 const SECOES = [
-  { de: 0, ate: C.revela, tipo: 'intro' }, { de: C.revela, ate: C.arremesso, tipo: 'fino' },
-  { de: C.agentes - PAUSAS.portal.batidas, ate: C.agentes - 1.1, tipo: 'fino' }, // anexo aceito no portal
-  { de: C.agentes, ate: C.integrado, tipo: 'cheio' }, { de: C.integrado, ate: C.bem, tipo: 'cheio' },
-  { de: C.bem - (C.bem - C.integrado) % 8, ate: C.chega - 2, tipo: 'leve', apos: C.bem }, { de: C.chega, ate: C.fim, tipo: 'cheio' },
+  { de: 0, ate: C.revela, tipo: 'intro' }, { de: C.revela, ate: C.agentes, tipo: 'fino' },
+  { de: C.agentes, ate: C.integrado, tipo: 'cheio' }, { de: C.integrado, ate: C.chega, tipo: 'cheio' }, { de: C.chega, ate: C.fim, tipo: 'cheio' },
 ];
 const FLASH = [C.flash, C.flash + 2], kicks = [];
 if (doMusic && !licensed) {
@@ -82,11 +81,12 @@ if (doMusic && !licensed) {
 }
 
 // ── sound design, frame-locked
-const F = f => novo(f) / 30, fr = f => F(f + (f >= 639 ? 397 : f >= 403 ? 199 : 0)); // fr: quadro da referência; F: quadro da coreografia de 41 s
-function blip(t, m, d = .12, g = .3, pan = 0, up = 0) { const s = t * SR | 0; let p = 0; for (let i = 0; i < d * 6 * SR; i++) { const u = i / SR, f = 440 * 2 ** ((m - 69) / 12) * (1 + up * Math.exp(-u / .02)); p += f / SR; put(fx, s + i, g * (Math.sin(TAU * p) + .22 * Math.sin(TAU * 2 * p)) * env(u, .003, d), pan); } }
-function click(t, g = .5) { const s = t * SR | 0; for (let i = 0; i < .05 * SR; i++) { const u = i / SR; put(fx, s + i, g * .42 * (Math.sin(TAU * 12543 * u) * Math.exp(-u / .014) * .5 + (u > .028 ? Math.sin(TAU * 6272 * u) * Math.exp(-(u - .028) / .012) : 0) + rnd() * .5 * Math.exp(-u / .0018))); } }
-function pop(t, f0, g = .4, pan = 0) { const s = t * SR | 0; let p = 0; for (let i = 0; i < .12 * SR; i++) { const u = i / SR; p += (f0 * (1 + 1.1 * (1 - Math.exp(-u / .018)))) / SR; put(fx, s + i, g * Math.sin(TAU * p) * env(u, .002, .022), pan); } }
-function whoosh(t0, t1, peak, g, f0 = 300, f1 = 4500, sub = 0) { const s = t0 * SR | 0, L = (t1 - t0) * SR | 0, a = new SVF(), b = new SVF(); let p = 0; for (let i = 0; i < L; i++) { const x = i / L, e = x < peak ? (x / peak) ** 2.2 : (1 - (x - peak) / (1 - peak)) ** 2, fc = f0 * (f1 / f0) ** (x < peak ? x / peak : 1 - .55 * (x - peak) / (1 - peak)), n = rnd(), v = a.run(n, fc, .7, 'bp'), w = b.run(n, fc * 1.6, .9, 'bp'), pan = (x - .5) * 1.1; put(fx, s + i, g * e * v * .72, pan); put(fx, s + i, g * e * w * .16, -pan); if (sub) { p += (34 + 12 * e) / SR; put(fx, s + i, sub * e * Math.sin(TAU * p)); } } }
+// F: quadro da coreografia de 41 s; fr: quadro da referência. Um quadro que caiu num corte dá NaN, e o som dele não toca.
+const F = f => cortado(f) ? NaN : novo(f) / 30, fr = f => F(f + (f >= 639 ? 397 : f >= 403 ? 199 : 0));
+function blip(t, m, d = .12, g = .3, pan = 0, up = 0) { if (Number.isNaN(t)) return; const s = t * SR | 0; let p = 0; for (let i = 0; i < d * 6 * SR; i++) { const u = i / SR, f = 440 * 2 ** ((m - 69) / 12) * (1 + up * Math.exp(-u / .02)); p += f / SR; put(fx, s + i, g * (Math.sin(TAU * p) + .22 * Math.sin(TAU * 2 * p)) * env(u, .003, d), pan); } }
+function click(t, g = .5) { if (Number.isNaN(t)) return; const s = t * SR | 0; for (let i = 0; i < .05 * SR; i++) { const u = i / SR; put(fx, s + i, g * .42 * (Math.sin(TAU * 12543 * u) * Math.exp(-u / .014) * .5 + (u > .028 ? Math.sin(TAU * 6272 * u) * Math.exp(-(u - .028) / .012) : 0) + rnd() * .5 * Math.exp(-u / .0018))); } }
+function pop(t, f0, g = .4, pan = 0) { if (Number.isNaN(t)) return; const s = t * SR | 0; let p = 0; for (let i = 0; i < .12 * SR; i++) { const u = i / SR; p += (f0 * (1 + 1.1 * (1 - Math.exp(-u / .018)))) / SR; put(fx, s + i, g * Math.sin(TAU * p) * env(u, .002, .022), pan); } }
+function whoosh(t0, t1, peak, g, f0 = 300, f1 = 4500, sub = 0) { if (Number.isNaN(t0 + t1)) return; const s = t0 * SR | 0, L = (t1 - t0) * SR | 0, a = new SVF(), b = new SVF(); let p = 0; for (let i = 0; i < L; i++) { const x = i / L, e = x < peak ? (x / peak) ** 2.2 : (1 - (x - peak) / (1 - peak)) ** 2, fc = f0 * (f1 / f0) ** (x < peak ? x / peak : 1 - .55 * (x - peak) / (1 - peak)), n = rnd(), v = a.run(n, fc, .7, 'bp'), w = b.run(n, fc * 1.6, .9, 'bp'), pan = (x - .5) * 1.1; put(fx, s + i, g * e * v * .72, pan); put(fx, s + i, g * e * w * .16, -pan); if (sub) { p += (34 + 12 * e) / SR; put(fx, s + i, sub * e * Math.sin(TAU * p)); } } }
 function chime(t, g = .32) { [[79, 0], [83, .04], [86, .115]].forEach(([m, d], i) => blip(t + d, m, .075 + i * .03, g, (i - 1) * .25)); }
 if (doSfx) {
   // 1 pills: one pop per message, rising with the pile
@@ -94,17 +94,15 @@ if (doSfx) {
   [51, 70, 88].forEach((f, i) => pop(fr(f), 520 + i * 60, .12, [-.4, 0, -.3][i])); whoosh(fr(108), fr(130), .62, .26, 250, 2600, .16);
   // 2 flash beat
   whoosh(fr(141), fr(156), .4, .22, 500, 5200); [150, 156].forEach(f => blip(fr(f), 61, .03, .1, 0, 1.5)); whoosh(fr(164), fr(176), .5, .12, 900, 3000);
-  // 3 typing + folder
-  for (let i = 0; i < 12; i++) blip(fr(206.2 + i * .9), 93 + (i % 3), .006, .07, -.2 + i * .04); whoosh(fr(258), fr(274), .75, .22, 300, 3800); blip(fr(270.5), 75, .03, .3); blip(fr(273), 86, .07, .3); whoosh(fr(296), fr(314), .45, .16, 400, 2400);
-  click(fr(331.2), .75); whoosh(fr(354), fr(391), .9, .34, 350, 6800); whoosh(fr(359), fr(373), .35, .20, 300, 3500);
-  // 4 drop accepted
-  click(fr(389), .55); chime(fr(388.8), .36); whoosh(F(396), F(408), .6, .24, 400, 4200);
+  // 3 typing, then the hard cut to the agents (the folder and the portal are cut out)
+  for (let i = 0; i < 12; i++) blip(fr(206.2 + i * .9), 93 + (i % 3), .006, .07, -.2 + i * .04);
+  whoosh(F(403) - .25, F(408), .6, .24, 400, 4200);
   // 5 feature
   for (let i = 0; i < 15; i++) blip(fr(425 + i * .85), 91 + (i % 4), .006, .06, -.2 + i * .03); whoosh(fr(450), fr(474), .42, .34, 220, 3600, .42); blip(fr(463), 75, .03, .26); blip(fr(465.5), 86, .08, .28);
   // 6 star wipe, phone, chat bubbles
   whoosh(fr(503), fr(538), .46, .62, 240, 6500, .5); [1319, 2637, 5274].forEach((f, i) => blip(fr(538 + i * 1.5), 69 + 12 * Math.log2(f / 440), .05, .07, .6)); [523, 555, 599, 609].forEach((f, i) => { pop(fr(f), [430, 520, 430, 520][i], .3, [.4, .1, .4, .1][i]); }); click(fr(593), .5); whoosh(fr(579), fr(600), .4, .2, 350, 3200);
   // 7 payoff
-  whoosh(F(826), F(842), .78, .26, 300, 4600); chime(fr(639), .36); whoosh(fr(655), fr(688), .35, .46, 240, 4200, .5); [664, 667, 671, 675].forEach((f, i) => blip(fr(f), [83, 86, 88, 91][i], .05, .13, [-.5, .5, -.3, .4][i]));
+  chime(fr(639), .36); whoosh(fr(655), fr(688), .35, .46, 240, 4200, .5); [664, 667, 671, 675].forEach((f, i) => blip(fr(f), [83, 86, 88, 91][i], .05, .13, [-.5, .5, -.3, .4][i]));
   whoosh(fr(727), fr(752), .6, .42, 260, 5200, .4);
   // cena nova 6: agentes (início no quadro 403)
   const a = k => F(403 + k * 12.4138 - .4);
@@ -115,11 +113,7 @@ if (doSfx) {
   blip(F(403 + 120), 87, .05, .16); [134, 135.5].forEach((f, i) => { click(F(403 + f), .3); blip(F(403 + f), [83, 87][i], .07, .18, [-.5, 0][i]); });
   whoosh(F(403 + 135), F(403 + 150), .75, .2, 400, 4800); chime(a(12), .36); [12.25, 12.75].forEach((k, i) => blip(a(k), [78, 83][i], .05, .13));
   whoosh(F(586), F(606), .75, .28, 300, 4600);
-  // cena nova 9: bem-estar (início no quadro 838)
-  const w = k => F(838 + k * 12.4138 - .6);
-  pop(F(840), 240, .3); whoosh(w(4) - .15, w(4) + .4, .4, .2, 240, 2400, .12);
-  [71, 75, 78, 80, 83, 87, 90, 92].forEach((m, i) => { blip(w(5.5 + i * .5), m, .11, .17, (i - 3.5) * .14); blip(w(5.5 + i * .5), m + 12, .03, .05, (i - 3.5) * .14); });
-  whoosh(w(10) - .15, w(10) + .4, .4, .22, 240, 2600, .14); chime(w(11), .34); whoosh(w(13) - .36, w(13) + .25, .55, .24, 300, 3600);
+  // o chat corta direto para os avisos (o bem-estar saiu)
   whoosh(F(1036) - .62, F(1036) + .06, .85, .34, 300, 6200);
   for (let i = 0; i <= PAUSAS.mensagens.batidas; i++) pop(novo(92) / 30 + i * BEAT, 480, .13, -.35); // a bolinha quicando enquanto a pilha espera
   // 8 logo

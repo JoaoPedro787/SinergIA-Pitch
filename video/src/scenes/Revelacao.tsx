@@ -9,7 +9,8 @@ import { useQuadro } from "../lib/tempo";
 type Props = { readonly linha: string; readonly destaque: string };
 
 const RevelacaoInner: React.FC<Props> = ({ linha, destaque }) => {
-  const f = useQuadro(206.5);
+  // depois do 250 a frase abria espaço para a pasta, que saiu do vídeo: ela fica parada até o corte para os agentes
+  const f = Math.min(useQuadro(206.5), 250);
   const base = 90.4;
   const cabe = Math.min(
     1,

@@ -23,12 +23,14 @@
     "@types/web": "0.0.166",
     "eslint": "10.15.0",
     "prettier": "3.8.1",
+    "puppeteer-core": "26.1.0",
     "typescript": "5.9.3"
   },
   "scripts": {
     "dev": "remotion studio",
+    "telas": "node scripts/telas.mjs",
     "trilha": "node scripts/soundtrack.mjs -o public/trilha.wav",
-    "render": "remotion render SinergiaPitch ../output/sinergia-pitch.mp4",
+    "render": "node scripts/render.mjs",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc"

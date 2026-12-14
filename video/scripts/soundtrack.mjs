@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { novo, PAUSAS } from '../src/lib/pausas.ts';
+import { cortado, novo, PAUSAS } from '../src/lib/pausas.ts';
 
 const argv = process.argv.slice(2), arg = n => { const i = argv.indexOf(n); return i < 0 ? null : argv[i + 1]; }, has = n => argv.includes(n);
 const out = arg('-o') || 'track.wav', cfg = arg('--config') ? (JSON.parse(fs.readFileSync(arg('--config'), 'utf8')).audio || {}) : {};
@@ -50,11 +50,14 @@ const RIFF = turn => [[0, 'B', .68], [.75, 'B', .9], [1.75, 'E', .68], [2.5, 'E'
 // Os vãos entre seções são silêncios que preparam as viradas. Os inícios vêm dos cortes, já contando as pausas de leitura.
 const B = f => Math.round((novo(f) - T0 * 30) / (BEAT * 30)); // batida em que cai um quadro da coreografia
 const C = { flash: B(142), revela: B(206), arremesso: B(353), agentes: B(403), integrado: B(602), bem: B(838), chega: B(1036), fim: B(1197.2) };
+// Cenas cortadas (src/lib/pausas.ts, CORTES) levam junto as seções e os efeitos delas.
+const PASTA = !cortado(300), BEM = !cortado(900);
 const SECOES = [
-  { de: 0, ate: C.revela, tipo: 'intro' }, { de: C.revela, ate: C.arremesso, tipo: 'fino' },
-  { de: C.agentes - PAUSAS.portal.batidas, ate: C.agentes - 1.1, tipo: 'fino' }, // anexo aceito no portal
+  { de: 0, ate: C.revela, tipo: 'intro' },
+  ...(PASTA ? [{ de: C.revela, ate: C.arremesso, tipo: 'fino' }, { de: C.agentes - PAUSAS.portal.batidas, ate: C.agentes - 1.1, tipo: 'fino' }] // anexo aceito no portal
+    : [{ de: C.revela, ate: C.agentes - 1.1, tipo: 'fino' }]), // a revelação vai direto para os agentes
   { de: C.agentes, ate: C.integrado, tipo: 'cheio' }, { de: C.integrado, ate: C.bem, tipo: 'cheio' },
-  { de: C.bem - (C.bem - C.integrado) % 8, ate: C.chega - 2, tipo: 'leve', apos: C.bem }, { de: C.chega, ate: C.fim, tipo: 'cheio' },
+  ...(BEM ? [{ de: C.bem - (C.bem - C.integrado) % 8, ate: C.chega - 2, tipo: 'leve', apos: C.bem }] : []), { de: C.chega, ate: C.fim, tipo: 'cheio' },
 ];
 const FLASH = [C.flash, C.flash + 2], kicks = [];
 if (doMusic && !licensed) {
@@ -95,10 +98,13 @@ if (doSfx) {
   // 2 flash beat
   whoosh(fr(141), fr(156), .4, .22, 500, 5200); [150, 156].forEach(f => blip(fr(f), 61, .03, .1, 0, 1.5)); whoosh(fr(164), fr(176), .5, .12, 900, 3000);
   // 3 typing + folder
-  for (let i = 0; i < 12; i++) blip(fr(206.2 + i * .9), 93 + (i % 3), .006, .07, -.2 + i * .04); whoosh(fr(258), fr(274), .75, .22, 300, 3800); blip(fr(270.5), 75, .03, .3); blip(fr(273), 86, .07, .3); whoosh(fr(296), fr(314), .45, .16, 400, 2400);
+  for (let i = 0; i < 12; i++) blip(fr(206.2 + i * .9), 93 + (i % 3), .006, .07, -.2 + i * .04);
+  if (PASTA) {
+  whoosh(fr(258), fr(274), .75, .22, 300, 3800); blip(fr(270.5), 75, .03, .3); blip(fr(273), 86, .07, .3); whoosh(fr(296), fr(314), .45, .16, 400, 2400);
   click(fr(331.2), .75); whoosh(fr(354), fr(391), .9, .34, 350, 6800); whoosh(fr(359), fr(373), .35, .20, 300, 3500);
   // 4 drop accepted
   click(fr(389), .55); chime(fr(388.8), .36); whoosh(F(396), F(408), .6, .24, 400, 4200);
+  } else whoosh(F(249), F(408), .6, .24, 400, 4200); // a frase encolhe e os agentes entram
   // 5 feature
   for (let i = 0; i < 15; i++) blip(fr(425 + i * .85), 91 + (i % 4), .006, .06, -.2 + i * .03); whoosh(fr(450), fr(474), .42, .34, 220, 3600, .42); blip(fr(463), 75, .03, .26); blip(fr(465.5), 86, .08, .28);
   // 6 star wipe, phone, chat bubbles
@@ -115,12 +121,14 @@ if (doSfx) {
   blip(F(403 + 120), 87, .05, .16); [134, 135.5].forEach((f, i) => { click(F(403 + f), .3); blip(F(403 + f), [83, 87][i], .07, .18, [-.5, 0][i]); });
   whoosh(F(403 + 135), F(403 + 150), .75, .2, 400, 4800); chime(a(12), .36); [12.25, 12.75].forEach((k, i) => blip(a(k), [78, 83][i], .05, .13));
   whoosh(F(586), F(606), .75, .28, 300, 4600);
+  if (BEM) {
   // cena nova 9: bem-estar (início no quadro 838)
   const w = k => F(838 + k * 12.4138 - .6);
   pop(F(840), 240, .3); whoosh(w(4) - .15, w(4) + .4, .4, .2, 240, 2400, .12);
   [71, 75, 78, 80, 83, 87, 90, 92].forEach((m, i) => { blip(w(5.5 + i * .5), m, .11, .17, (i - 3.5) * .14); blip(w(5.5 + i * .5), m + 12, .03, .05, (i - 3.5) * .14); });
   whoosh(w(10) - .15, w(10) + .4, .4, .22, 240, 2600, .14); chime(w(11), .34); whoosh(w(13) - .36, w(13) + .25, .55, .24, 300, 3600);
   whoosh(F(1036) - .62, F(1036) + .06, .85, .34, 300, 6200);
+  }
   for (let i = 0; i <= PAUSAS.mensagens.batidas; i++) pop(novo(92) / 30 + i * BEAT, 480, .13, -.35); // a bolinha quicando enquanto a pilha espera
   // 8 logo
   [71, 78, 83, 90].forEach((m, i) => blip(fr(745 + i * 1.2), m, .5, .10, (i - 1.5) * .3)); for (let i = 0; i < 4; i++) blip(fr(771 + i * 1.7), 95 + i, .01, .06);

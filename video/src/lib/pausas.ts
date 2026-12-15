@@ -8,12 +8,12 @@ export const BATIDA = (30 * 60) / 145;
 
 // Pausas com 0 batidas não mudam nada; ficam aqui para voltar fácil.
 export const PAUSAS = {
-  mensagens: { de: 98.5, ate: 102.5, batidas: 0 },
+  mensagens: { de: 98.5, ate: 102.5, batidas: 3 },
   revelacao: { de: 246.5, ate: 250.5, batidas: 1 },
   portal: { de: 392.5, ate: 395.5, batidas: 0 },
-  agentes: { de: 510, ate: 513.5, batidas: 0 },
-  resposta: { de: 575, ate: 591, batidas: 2 },
-  painel: { de: 695.5, ate: 701.5, batidas: 2 },
+  agentes: { de: 510, ate: 513.5, batidas: 1 },
+  resposta: { de: 575, ate: 591, batidas: 4 },
+  painel: { de: 695.5, ate: 701.5, batidas: 3 },
   conferencia: { de: 762.5, ate: 767.5, batidas: 1 },
   registrado: { de: 812, ate: 825, batidas: 0 },
   encaminhado: { de: 983.5, ate: 988, batidas: 0 },

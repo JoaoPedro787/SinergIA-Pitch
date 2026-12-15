@@ -1,6 +1,6 @@
 # Roteiro: pitch do SinergIA
 
-Pitch de 32 s para RH de empresas. 1920×1080, 60 fps, sem narração, com trilha e efeitos.
+Pitch de 35 s para RH de empresas. 1920×1080, 60 fps, com trilha, efeitos e narração do RH (texto em [NARACAO.md](NARACAO.md)).
 Arquivo: [output/sinergia-pitch.mp4](output/sinergia-pitch.mp4). Projeto: [video/](video/).
 
 **Ideia central:** o RH vive cobrado por mensagens soltas. O SinergIA resolve a rotina e devolve tempo para cuidar das pessoas.
@@ -9,16 +9,16 @@ Arquivo: [output/sinergia-pitch.mp4](output/sinergia-pitch.mp4). Projeto: [video
 
 | # | Tempo | O que se vê | Texto na tela | Função |
 |---|---|---|---|---|
-| 1 | 0,0–4,2 s | Seis mensagens caem e se empilham | "Recebeu meu atestado?" · "Cadê o atestado do João?" · "Já abonou?" · "Posso vender férias?" · "Ele volta quando?" · "Não ando bem ultimamente" | Dor |
-| 2 | 3,9–6,9 s | Pergunta sozinha, flash violeta | "Dá conta de tudo?" | Ferida |
-| 3 | 6,9–8,9 s | Frase digitada na 1ª virada da música; sai encolhendo enquanto o fundo fica cinza | "Conheça seu novo RH com IA" | Virada |
-| 4 | 8,9–16,3 s | Três agentes recebem uma mensagem com dois pedidos | "Uma equipe de agentes": Atestados (lê e confere), Orientação (responde com fonte), Acompanhamento (cuida do retorno). Entra a pergunta "Segue meu atestado. E minhas férias?", que reaparece junto das respostas em "Uma resposta só." | Diferencial |
-| 5 | 16,3–21,0 s | O início do RH sobe com três telas: fila de validação, absenteísmo por mês e início do colaborador | "Integrado", "Painel do RH" | Prova |
-| 6 | 21,0–25,4 s | Celular 3D com fitas no gradiente da marca | "Tudo pelo chat". Conversa real: "atestado.pdf" · "Confira os dados lidos do documento:" · Confirmar · "Confirmo os dados" · "Atestado registrado." | Simplicidade |
-| 7 | 25,4–28,9 s | Avisos bons chegam da câmera | "Chega de correria." · "Atestado recebido e validado." · "Férias: respondido, com a fonte." · "Retorno confirmado: dia 15." · "Apoio psicológico encaminhado." | Depois |
-| 8 | 28,9–32,0 s | Os dois círculos se cruzam e formam o símbolo | "SinergIA" · "A IA cuida da rotina. O RH, das pessoas." | Assinatura |
+| 1 | 0,0–5,4 s | Seis mensagens caem e se empilham | "Recebeu meu atestado?" · "Cadê o atestado do João?" · "Já abonou?" · "Posso vender férias?" · "Ele volta quando?" · "Não ando bem ultimamente" | Dor |
+| 2 | 5,1–8,1 s | Pergunta sozinha, flash violeta | "Dá conta de tudo?" | Ferida |
+| 3 | 8,1–10,1 s | Frase digitada na 1ª virada da música; sai encolhendo enquanto o fundo fica cinza | "Conheça seu novo RH com IA" | Virada |
+| 4 | 10,1–18,8 s | Três agentes recebem uma mensagem com dois pedidos | "Uma equipe de agentes": Atestados (lê e confere), Orientação (responde com fonte), Acompanhamento (cuida do retorno). Entra a pergunta "Segue meu atestado. E minhas férias?", que reaparece junto das respostas em "Uma resposta só." | Diferencial |
+| 5 | 18,8–23,9 s | O início do RH sobe com três telas: fila de validação, absenteísmo por mês e início do colaborador | "Integrado", "Painel do RH" | Prova |
+| 6 | 23,9–28,4 s | Celular 3D com fitas no gradiente da marca | "Tudo pelo chat". Conversa real: "atestado.pdf" · "Confira os dados lidos do documento:" · Confirmar · "Confirmo os dados" · "Atestado registrado." | Simplicidade |
+| 7 | 28,4–31,8 s | Avisos bons chegam da câmera | "Chega de correria." · "Atestado recebido e validado." · "Férias: respondido, com a fonte." · "Retorno confirmado: dia 15." · "Apoio psicológico encaminhado." | Depois |
+| 8 | 31,8–35,0 s | Os dois círculos se cruzam e formam o símbolo | "SinergIA" · "A IA cuida da rotina. O RH, das pessoas." | Assinatura |
 
-Só quatro pontos param para leitura, somando 6 batidas (2,5 s), sempre em batidas inteiras da música: a revelação (1), a resposta dos agentes (2), o painel (2) e a conferência no chat (1).
+Seis pontos param para leitura, somando 13 batidas (5,4 s), sempre em batidas inteiras da música: a pilha de mensagens (3, com a bolinha quicando), a revelação (1), a chegada dos agentes (1), a resposta dos agentes (4), o painel (3) e a conferência no chat (1). As pausas dos agentes e do painel dão tempo para a voz falar em ritmo natural.
 
 As cenas 1 e 7 são espelho: cada aviso do fim responde a uma mensagem do começo. "Não ando bem ultimamente" é respondida por "Apoio psicológico encaminhado".
 

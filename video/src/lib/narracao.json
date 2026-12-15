@@ -1,0 +1,50 @@
+[
+  {
+    "nome": "n1",
+    "arquivo": "narracao/n1.wav",
+    "inicio": 0.3,
+    "dura": 4.335
+  },
+  {
+    "nome": "n2",
+    "arquivo": "narracao/n2.wav",
+    "inicio": 5.5,
+    "dura": 2.427
+  },
+  {
+    "nome": "n3",
+    "arquivo": "narracao/n3.wav",
+    "inicio": 8.4,
+    "dura": 1.311
+  },
+  {
+    "nome": "n4a",
+    "arquivo": "narracao/n4a.wav",
+    "inicio": 10.4,
+    "dura": 4.336
+  },
+  {
+    "nome": "n4b",
+    "arquivo": "narracao/n4b.wav",
+    "inicio": 14.85,
+    "dura": 4.024
+  },
+  {
+    "nome": "n5",
+    "arquivo": "narracao/n5.wav",
+    "inicio": 19.1,
+    "dura": 4.877
+  },
+  {
+    "nome": "n6",
+    "arquivo": "narracao/n6.wav",
+    "inicio": 24.1,
+    "dura": 3.667
+  },
+  {
+    "nome": "n7",
+    "arquivo": "narracao/n7.wav",
+    "inicio": 28.5,
+    "dura": 3.175
+  }
+]

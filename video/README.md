@@ -1,6 +1,6 @@
 # SinergIA: vídeo de pitch em Remotion
 
-1920×1080, 60 fps, 32 s.
+1920×1080, 60 fps, 35 s, com narração.
 
 ```bash
 npm install
@@ -19,6 +19,9 @@ SINERGIA_SENHA=<senha de teste> npm run telas
 
 O script entra como `rh` e `10040`, copia HTML, CSS e gráficos para `src/telas/telas.json` e não envia nem altera nada no sistema. Precisa do Chrome e do `uv`. As telas aparecem isoladas no Studio, na pasta "Telas-do-sistema".
 
+## Narração
+Os mp3 do ElevenLabs ficam em `audios/` (um por bloco, na ordem de geração; o texto está em `../NARACAO.md`). `npm run narracao` tira o silêncio das pontas, ajusta a velocidade sem mudar o tom, normaliza o volume, grava `public/narracao/*.wav` e `src/lib/narracao.json`. O início e a velocidade de cada fala ficam em `scripts/narracao.mjs`. A trilha desce uns 14 dB sob cada fala (`src/lib/narracao.ts`). Precisa do ffmpeg.
+
 ## Onde mexer
 - **Textos dos letreiros:** `src/SinergiaPitch.tsx`, editáveis também no Studio.
 - **Telas:** `scripts/telas.mjs` define páginas e tamanhos; `scripts/mensagens.py` monta a conversa do atestado com os templates do sistema.
@@ -29,7 +32,7 @@ O script entra como `rh` e `10040`, copia HTML, CSS e gráficos para `src/telas/
 
 ## Render final
 `npm run render` renderiza em 4K e reduz para 1080p, o que suaviza todas as bordas. O botão Render do Studio não faz isso.
-- Trecho: `npm run render -- cena.mp4 --frames=1262-1526` (a cena do celular)
+- Trecho: `npm run render -- cena.mp4 --frames=1337-1600` (a cena do celular)
 - Guardar também o 4K: `npm run render -- --4k`
 
 O Remotion é gratuito para pessoas e equipes de até 3. Acima disso, exige licença: https://www.remotion.dev/docs/license/pricing

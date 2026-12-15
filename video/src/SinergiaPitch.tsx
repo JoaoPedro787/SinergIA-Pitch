@@ -1,13 +1,16 @@
 import { Audio } from "@remotion/media";
 import React from "react";
 import { AbsoluteFill, staticFile } from "remotion";
+import { volumeTrilha } from "./lib/narracao";
 import { ComFontes } from "./lib/texto";
+import { FPS } from "./lib/tempo";
 import { temaCss } from "./lib/theme";
 import { Agentes } from "./scenes/Agentes";
 import { Alivio } from "./scenes/Alivio";
 import { Assinatura } from "./scenes/Assinatura";
 import { Chat } from "./scenes/Chat";
 import { Fundo } from "./scenes/Fundo";
+import { Narracao } from "./scenes/Narracao";
 import { Estrela, Painel } from "./scenes/Painel";
 import { Bolinha, Pergunta } from "./scenes/Pergunta";
 import { Pilulas } from "./scenes/Pilulas";
@@ -22,7 +25,7 @@ export const SinergiaPitch: React.FC = () => (
       <Fundo />
       <Pilulas
         name="1 · Mensagens"
-        durationInFrames={252}
+        durationInFrames={326}
         frase1="Recebeu meu atestado?"
         frase2="Cadê o atestado do João?"
         frase3="Já abonou?"
@@ -32,22 +35,22 @@ export const SinergiaPitch: React.FC = () => (
       />
       <Pergunta
         name="2 · Pergunta"
-        from={234}
+        from={308}
         durationInFrames={179}
         texto="Dá conta de tudo?"
       />
-      <Bolinha name="Bolinha" from={63} durationInFrames={264} />
+      <Bolinha name="Bolinha" from={63} durationInFrames={338} />
       <Revelacao
         name="3 · Revelação"
-        from={413}
+        from={487}
         durationInFrames={120}
         linha="Conheça seu novo"
         destaque="RH com IA"
       />
       <Agentes
         name="4 · Agentes"
-        from={533}
-        durationInFrames={447}
+        from={607}
+        durationInFrames={522}
         titulo="Uma equipe de agentes"
         agente1="Atestados"
         funcao1="Lê e confere"
@@ -62,23 +65,23 @@ export const SinergiaPitch: React.FC = () => (
       />
       <Painel
         name="5 · Painel do RH"
-        from={980}
-        durationInFrames={282}
+        from={1129}
+        durationInFrames={307}
         palavra="Integrado"
         recurso="Painel do RH"
       />
       <Chat
         name="6 · Chat"
-        from={1262}
+        from={1436}
         durationInFrames={265}
         titulo1="Tudo"
         titulo2="pelo"
         titulo3="chat"
       />
-      <Estrela name="Estrela" from={1105} durationInFrames={213} />
+      <Estrela name="Estrela" from={1254} durationInFrames={238} />
       <Alivio
         name="7 · Alívio"
-        from={1527}
+        from={1701}
         durationInFrames={208}
         negacao="Chega de"
         dor="correria."
@@ -90,11 +93,16 @@ export const SinergiaPitch: React.FC = () => (
       />
       <Assinatura
         name="8 · Assinatura"
-        from={1735}
+        from={1909}
         durationInFrames={188}
         slogan="A IA cuida da rotina. O RH, das pessoas."
       />
-      <Audio name="Trilha e efeitos" src={staticFile("trilha.wav")} />
+      <Audio
+        name="Trilha e efeitos"
+        src={staticFile("trilha.wav")}
+        volume={(f) => volumeTrilha(f / FPS)}
+      />
+      <Narracao />
     </ComFontes>
   </AbsoluteFill>
 );
